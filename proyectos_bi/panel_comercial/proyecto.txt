@@ -1,0 +1,12 @@
+titulo: Panel comercial con metas
+tema: Ventas y KPIs
+fecha: 2026-11
+datos: Sample Superstore
+tecnicas: Power Query, DAX, Metas editables, Formato condicional
+resumen: Seguimiento de ventas, ganancia, margen y pedidos contra metas editables, con variación interanual, rentabilidad por subcategoría y comportamiento de clientes nuevos y recurrentes.
+
+# Una línea por imagen, en el orden en que se muestran:
+# archivo | título de la hoja | descripción
+1_panel-de-kpis.jpg | Panel de KPIs | Ventas, ganancia, margen y pedidos con tendencia mensual, variación interanual y medidores de cumplimiento.
+2_productos-y-rentabilidad.jpg | Productos y rentabilidad | Ganancia por subcategoría, mapa de calor de ventas por categoría y mes, y ranking de productos.
+3_clientes-y-operacion.jpg | Clientes y operación | Clientes nuevos y recurrentes, ventas por segmento, devoluciones y días de envío.

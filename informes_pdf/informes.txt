@@ -1,0 +1,4 @@
+# Títulos y resúmenes de los informes en PDF (opcional).
+# Si un PDF no figura acá, se muestra igual: el título sale del nombre del archivo.
+# archivo | título | resumen
+2026-10-23_renta-fija.pdf | Informe de Renta Fija | Soberanos hard dollar, tasa fija, CER, dollar linked, TAMAR y sintéticos. TIR, TEM, duración modificada y variación diaria con precios de cierre de BYMA (liquidación 26-oct-2026).

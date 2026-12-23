@@ -1,0 +1,8 @@
+INFORMES EN PDF  ->  pestaña "Informe diario"
+
+  1. Subí el PDF acá con este nombre:  AAAA-MM-DD_renta-fija.pdf
+     Ejemplo:  2026-12-18_renta-fija.pdf
+  2. Listo. El más nuevo se abre primero, y su primera página
+     aparece como portada en el inicio del sitio.
+
+Opcional: en informes.txt podés ponerle título y resumen a cada PDF.

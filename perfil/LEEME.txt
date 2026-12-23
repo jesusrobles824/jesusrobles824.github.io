@@ -1,0 +1,5 @@
+PERFIL  ->  botón "Descargar CV" de la portada
+
+  Dejá acá tu CV en PDF (uno solo). Para actualizarlo, reemplazá el archivo.
+
+La foto va en la carpeta foto/, no en esta.
