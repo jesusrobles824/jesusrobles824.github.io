@@ -1,8 +1,0 @@
-INFOGRAFÍAS  ->  pestaña "Infografías"
-
-  1. Subí la imagen acá con este nombre:  AAAA-MM-DD_titulo-con-guiones.png
-     Ejemplo:  2026-12-18_inflacion-mensual.png
-  2. Listo. La más nueva aparece primero y también en la portada del sitio.
-
-Opcional: en infografias.txt podés ponerle título con tildes, tema (arma los filtros),
-fuente y una descripción a cada imagen.

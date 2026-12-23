@@ -1,5 +1,0 @@
-# Títulos, tema, fuente y descripción de cada infografía (opcional).
-# Si una imagen no figura acá, se muestra igual: el título sale del nombre del archivo.
-# archivo | título | tema | fuente | descripción
-# Ejemplo (borrá el # del principio para usarlo):
-# 2026-11-15_inflacion-mensual.png | Inflación mensual y núcleo | Inflación | INDEC | IPC nacional, variación mensual. Últimos 24 meses.
