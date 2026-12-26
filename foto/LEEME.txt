@@ -1,0 +1,7 @@
+FOTO  ->  círculo de la portada
+
+  Subí acá tu foto en PNG o JPG (por ejemplo  foto.png).
+  - Cuadrada, ideal 800 x 800 px, con la cara centrada: se recorta sola en círculo.
+  - Dejá una sola imagen en esta carpeta. Para cambiarla, borrá la anterior y subí la nueva.
+
+Mientras la carpeta no tenga imagen, se ve un círculo con tus iniciales (CJR).

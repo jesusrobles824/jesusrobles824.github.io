@@ -1,0 +1,24 @@
+INFOGRAFÍAS  ->  pestaña "Infografías"
+
+Dos ejes grandes, cada uno con sus temas. En cada carpeta de tema pueden ir todas las imágenes que quieras.
+
+  1_sociales/   (Sociales)
+      1_mercado_de_trabajo/  2_empleo_registrado/  3_salarios/
+      4_distribucion_del_ingreso/  5_pobreza/  6_canastas/
+  2_economia/   (Economía)
+      01_comercio/  02_comercio_exterior/  03_construccion/  04_cuentas_internacionales/
+      05_cuentas_nacionales/  06_industria_manufacturera/  07_mineria/  08_precios/  09_patentamientos/
+
+PASOS
+  1. Guardá la imagen (PNG o JPG) en la carpeta del tema. Nombre sin espacios ni tildes.
+     Si le ponés la fecha adelante (2026-12-18_ipc.png), se ordena por fecha y se muestra la fecha.
+  2. En el titulos.txt de esa carpeta, agregá una línea por imagen:
+        ipc.png : ÍNDICE DE PRECIOS AL CONSUMIDOR, VARIACIÓN MENSUAL
+     Opcional, fuente y descripción después del título, separadas por |
+        ipc.png : ÍNDICE DE PRECIOS AL CONSUMIDOR | INDEC | Nivel general y núcleo.
+  3. Subí la imagen y el titulos.txt.
+
+- En la página, los ejes y los temas son botones para filtrar. Solo aparecen los que tienen imágenes.
+- El nombre del tema sale de la primera línea del titulos.txt ("tema: Salarios"); el del eje, de eje.txt.
+- El número al principio de cada carpeta define el orden.
+- Para un tema nuevo, creá otra carpeta dentro del eje (ej. 2_economia/10_energia/) con su titulos.txt.

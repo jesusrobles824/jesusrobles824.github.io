@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claudio Jesús Robles Alvarez</title>
+<meta name="description" content="Economista (UNT) y maestrando en Economía (UTDT). Informe diario de renta fija argentina, proyectos en Power BI e infografías de variables económicas.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claudio Jesús Robles Alvarez">
+<meta property="og:description" content="Economista. Infografías de coyuntura, informe financiero diario y proyectos en Power BI. Abierto a oportunidades en consultoría económica, sector financiero, análisis de datos y docencia universitaria y terciaria.">
+<meta property="og:image" content="proyectos_bi/contabilidad/1_estado-de-resultados.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+/* Colores: fondo cálido, tarjetas blancas, tinta y un acento petróleo. El acento se cambia en --accent. */
+:root {
+  --bg: #f6f5f1;
+  --card: #ffffff;
+  --ink: #1b1d20;
+  --text: #3a3d42;
+  --gray: #6c7076;
+  --line: #e3e1db;
+  --soft: #eeece6;
+  --accent: #1f5160;
+  --accent-soft: #e6eef0;
+  --r: 14px;
+  --sh-1: 0 1px 2px rgba(27, 29, 32, .04), 0 1px 1px rgba(27, 29, 32, .03);
+  --sh-2: 0 1px 2px rgba(27, 29, 32, .05), 0 8px 24px -12px rgba(27, 29, 32, .16);
+  --sh-3: 0 2px 4px rgba(27, 29, 32, .05), 0 18px 40px -18px rgba(27, 29, 32, .28);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "cv11", "ss01", "ss03"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3 { margin: 0; color: var(--ink); font-weight: 600; letter-spacing: -.018em; line-height: 1.2; text-wrap: balance; }
+p { text-wrap: pretty; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums; }
+.wrap { width: min(1040px, 100% - 48px); margin-inline: auto; }
+.col { max-width: 660px; }
+.u { color: var(--accent); text-decoration: none; }
+.u:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Cabecera */
+nav.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+nav.tabs::-webkit-scrollbar { display: none; }
+nav.tabs a { display: flex; flex-direction: column; color: var(--gray); text-decoration: none; white-space: nowrap; font-size: 14.5px; line-height: 1.25;
+  padding: 7px 12px; border-radius: 9px; transition: color .2s, background .2s; }
+nav.tabs a b { font-weight: 500; color: var(--ink); }
+nav.tabs a small { font-size: 12px; color: var(--gray); margin-top: 2px; }
+nav.tabs a[aria-current="page"] b, nav.tabs a[aria-current="page"] small { color: var(--accent); }
+nav.tabs a:hover { color: var(--ink); background: var(--soft); }
+nav.tabs a[aria-current="page"] { background: var(--accent-soft); }
+
+/* Pestañas */
+.view { display: none; padding: 48px 0 104px; }
+.view.on { display: block; animation: entrar .45s var(--ease) both; }
+@keyframes entrar { from { opacity: 0; transform: translateY(6px); } }
+.intro h1 { font-size: 32px; margin-bottom: 8px; letter-spacing: -.025em; }
+.intro .lead { max-width: 640px; }
+.lead { color: var(--gray); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; font-size: 14px; }
+.filters button { color: var(--text); padding: 6px 13px; border-radius: 8px; background: var(--card); box-shadow: 0 0 0 1px var(--line), var(--sh-1); transition: all .2s; }
+.filters button:hover { box-shadow: 0 0 0 1px #cfccc4, var(--sh-1); }
+.filters button[aria-pressed="true"] { color: #fff; background: var(--accent); box-shadow: 0 1px 2px rgba(31, 81, 96, .3); }
+.panel { background: var(--card); border-radius: var(--r); box-shadow: 0 0 0 1px rgba(27, 29, 32, .06), var(--sh-1); }
+
+/* Inicio */
+.hero { position: relative; overflow: hidden; display: grid; grid-template-columns: 168px 1fr; gap: 44px; align-items: start; padding: 48px; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 132px; pointer-events: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, #fff) 0%, #fff 100%); }
+.hero > * { position: relative; }
+.avatar { width: 168px; height: 168px; border-radius: 50%; background: var(--soft); overflow: hidden; display: grid; place-items: center;
+  color: #9e9a90; font-size: 32px; font-weight: 500; letter-spacing: .02em;
+  box-shadow: 0 0 0 5px #fff, 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent), var(--sh-3); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.hero h1 { font-size: 34px; letter-spacing: -.03em; margin-top: 18px; }
+.role { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--accent); font-weight: 500; margin-top: 8px; font-size: 15.5px; }
+.role > span:first-child { margin-right: 6px; }
+.role .esp { font-size: 13.5px; color: var(--text); background: var(--soft); padding: 3px 11px; border-radius: 999px; }
+.hero .bio { margin-top: 18px; max-width: 640px; font-size: 16.5px; line-height: 1.7; }
+.busco { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--soft); }
+.busco p { color: var(--gray); font-weight: 500; font-size: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.tags li { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--accent); background: var(--accent-soft);
+  padding: 6px 13px; border-radius: 999px; }
+.tags li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 28px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 9px; font-size: 15px; font-weight: 500; text-decoration: none;
+  background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line), var(--sh-1); transition: box-shadow .2s, transform .2s, background .2s; }
+.btn:hover { box-shadow: 0 0 0 1px #cfccc4, var(--sh-2); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn.pri { background: linear-gradient(180deg, #24606f, var(--accent)); color: #fff;
+  box-shadow: 0 0 0 1px #1a4552, inset 0 1px 0 rgba(255, 255, 255, .14), 0 2px 6px -2px rgba(31, 81, 96, .5); }
+.btn.pri:hover { box-shadow: 0 0 0 1px #1a4552, inset 0 1px 0 rgba(255, 255, 255, .14), 0 8px 18px -8px rgba(31, 81, 96, .6); }
+.btn svg { width: 16px; height: 16px; flex: none; opacity: .85; }
+.resumen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.resumen .panel { padding: 28px 30px; }
+.resumen h2 { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--gray); letter-spacing: .02em; margin-bottom: 18px; }
+.resumen h2 svg { width: 18px; height: 18px; color: var(--accent); }
+.tl { list-style: none; margin: 0; padding: 0; }
+.tl li { position: relative; display: flex; justify-content: space-between; gap: 16px; padding: 0 0 18px 22px; }
+.tl li:last-child { padding-bottom: 0; }
+.tl li::before { content: ""; position: absolute; left: 0; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: #fff;
+  box-shadow: inset 0 0 0 2px var(--accent); }
+.tl li:first-child::before { background: var(--accent); }
+.tl li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 20px; bottom: 2px; width: 1px; background: var(--line); }
+.tl b { display: block; color: var(--ink); font-weight: 500; }
+.tl span { color: var(--gray); font-size: 14.5px; }
+.tl .yr { flex: none; height: fit-content; white-space: nowrap; font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--text);
+  background: var(--soft); padding: 2px 9px; border-radius: 6px; }
+.herr { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 20px 30px !important; }
+.herr h2 { margin: 0 10px 0 0; }
+.herr span { font-size: 14px; padding: 4px 11px; border-radius: 7px; background: var(--bg); color: var(--text); box-shadow: inset 0 0 0 1px var(--line); }
+.sec { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 64px 0 20px; }
+.sec h2 { font-size: 24px; letter-spacing: -.025em; }
+.sec p { color: var(--gray); font-size: 14.5px; }
+.windows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.win { display: flex; flex-direction: column; text-decoration: none; background: var(--card); border-radius: var(--r); padding: 10px;
+  box-shadow: 0 0 0 1px rgba(27, 29, 32, .06), var(--sh-1); transition: box-shadow .3s var(--ease), transform .3s var(--ease); }
+.win:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(27, 29, 32, .08), var(--sh-3); }
+.win .pic { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 9px; background: var(--soft); box-shadow: inset 0 0 0 1px rgba(27, 29, 32, .05); }
+.win .pic img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s var(--ease); }
+.win:hover .pic img { transform: scale(1.03); }
+.win .pic.papel { padding: 14px; background: linear-gradient(180deg, #efede7, #e7e4dc); }
+.win .pic.papel img { width: 100%; height: 100%; object-fit: contain; object-position: center; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, .16)); }
+.win .pic.vacio { display: grid; place-items: center; color: var(--gray); font-size: 14px;
+  background-color: var(--soft); background-image: radial-gradient(rgba(27, 29, 32, .09) 1px, transparent 1px); background-size: 14px 14px; }
+.win .pic.vacio span { background: var(--card); padding: 5px 12px; border-radius: 999px; box-shadow: var(--sh-1); font-weight: 500; }
+.win-t { padding: 16px 12px 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.win h3 { font-size: 17.5px; }
+.win p { color: var(--gray); font-size: 14.5px; line-height: 1.55; }
+.win .mas { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 12px; color: var(--accent); font-size: 14.5px; font-weight: 500; }
+.win .mas::after { content: "→"; transition: transform .25s var(--ease); }
+.win:hover .mas::after { transform: translateX(3px); }
+
+/* Proyectos */
+.project { margin-top: 24px; padding: 36px; background: var(--card); border-radius: var(--r); box-shadow: 0 0 0 1px rgba(27, 29, 32, .06), var(--sh-1); }
+.project h2 { font-size: 23px; letter-spacing: -.025em; }
+.meta { color: var(--gray); font-size: 14px; margin: 6px 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; list-style: none; }
+.chips li { font-size: 13px; color: var(--accent); background: var(--accent-soft); padding: 2px 10px; border-radius: 999px; }
+.plates { margin-top: 28px; }
+.plates figure { margin: 0; cursor: zoom-in; }
+.plates .im { border-radius: 9px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px var(--line); transition: box-shadow .3s var(--ease), transform .3s var(--ease); }
+.plates figure:hover .im { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--line), var(--sh-3); }
+.plates figcaption { font-size: 14px; color: var(--gray); margin-top: 10px; line-height: 1.5; }
+.plates figcaption b { color: var(--ink); font-weight: 500; }
+.plates .rest { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px 20px; margin-top: 28px; }
+
+.descargas { margin-top: 22px; }
+.btn .ext { font-size: 12.5px; color: var(--gray); background: var(--soft); padding: 1px 6px; border-radius: 5px; font-weight: 500; }
+
+/* Informe */
+.reader { display: grid; grid-template-columns: 190px 1fr; gap: 24px; margin-top: 32px; align-items: start; }
+.archive { position: sticky; top: 24px; background: var(--card); border-radius: var(--r); padding: 8px; box-shadow: 0 0 0 1px rgba(27, 29, 32, .06), var(--sh-1); }
+.arch { display: block; width: 100%; text-align: left; padding: 8px 10px; border-radius: 8px; color: var(--text); font-size: 14px; line-height: 1.4; }
+.arch .d { font-variant-numeric: tabular-nums; font-weight: 500; }
+.arch .k { color: var(--gray); font-size: 13px; }
+.arch:hover { background: var(--soft); }
+.arch[aria-current="true"] { background: var(--accent-soft); color: var(--accent); }
+.doc { background: var(--card); border-radius: var(--r); padding: 32px; box-shadow: 0 0 0 1px rgba(27, 29, 32, .06), var(--sh-1); }
+.doc h2 { font-size: 21px; }
+.doc .meta { margin-bottom: 8px; }
+.doc .sum { max-width: 640px; }
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; padding: 6px 8px 6px 12px;
+  border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; font-size: 13.5px; color: var(--gray); }
+.tools { display: flex; align-items: center; gap: 2px; }
+.tools button, .tools a { color: var(--text); text-decoration: none; padding: 4px 10px; border-radius: 6px; }
+.tools button:hover, .tools a:hover { background: var(--soft); }
+#z-val { min-width: 44px; text-align: center; font-variant-numeric: tabular-nums; }
+.toolbar.web .tools > :not(#d-dl) { display: none; }
+.pages { height: min(82vh, 940px); overflow: auto; background: var(--soft); padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  border: 1px solid var(--line); border-radius: 0 0 8px 8px; }
+.pages.web { padding: 0; display: block; background: #fff; }
+.pages.web iframe { width: 100%; height: 100%; border: 0; display: block; }
+.pg { background: #fff; flex: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .1); }
+.pg canvas { display: block; width: 100%; height: 100%; }
+.msg { padding: 56px 20px; text-align: center; color: var(--gray); }
+.note { font-size: 13px; color: var(--gray); margin-top: 12px; }
+
+/* Infografías */
+.charts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 28px; }
+.chart { margin: 0; cursor: zoom-in; background: var(--card); border-radius: var(--r); padding: 20px; box-shadow: 0 0 0 1px rgba(27, 29, 32, .06), var(--sh-1); transition: box-shadow .3s, transform .3s; }
+.chart:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(27, 29, 32, .08), var(--sh-3); }
+.chart h3 { font-size: 17px; }
+.chart .meta { margin: 2px 0 12px; }
+.chart img { border-radius: 6px; border: 1px solid var(--line); }
+.chart figcaption { font-size: 13px; color: var(--gray); margin-top: 10px; }
+.empty { margin-top: 28px; color: var(--gray); padding: 28px 32px; background: var(--card); border-radius: var(--r); max-width: 660px; box-shadow: 0 0 0 1px rgba(27, 29, 32, .06), var(--sh-1); }
+
+/* Pie */
+footer { border-top: 1px solid var(--line); background: var(--card); }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; padding: 22px 0 30px; font-size: 14px; color: var(--gray); }
+footer nav { display: flex; gap: 18px; }
+footer nav a { text-decoration: none; }
+footer nav a:hover { color: var(--accent); }
+
+/* Imagen ampliada */
+dialog.lb { border: 0; padding: 0; margin: auto; background: transparent; width: min(1400px, 96vw); max-width: none; max-height: 96vh; }
+dialog.lb::backdrop { background: rgba(20, 22, 25, .78); backdrop-filter: blur(4px); }
+dialog.lb[open] { animation: entrar .3s var(--ease) both; }
+.lb img { width: 100%; max-height: 84vh; object-fit: contain; border-radius: 8px; background: #fff; }
+.lb .bar { display: flex; justify-content: space-between; gap: 24px; padding-top: 12px; font-size: 14px; color: #e9e7e1; }
+.lb .bar p { color: #cfccc4; }
+.lb .bar b { color: #fff; font-weight: 500; }
+.lb nav { display: flex; gap: 6px; white-space: nowrap; }
+.lb nav button { padding: 5px 12px; border-radius: 8px; background: rgba(255, 255, 255, .12); color: #fff; }
+.lb nav button:hover { background: rgba(255, 255, 255, .22); }
+
+@media (max-width: 860px) {
+  .view { padding-top: 24px; }
+  .hero { grid-template-columns: 1fr; gap: 8px; padding: 28px 22px; }
+  .avatar { width: 112px; height: 112px; font-size: 24px; }
+  .hero h1 { font-size: 28px; }
+  .sec { flex-direction: column; gap: 2px; }
+  .resumen, .windows, .charts { grid-template-columns: 1fr; }
+  .reader { grid-template-columns: 1fr; gap: 16px; }
+  .archive { position: static; display: flex; gap: 4px; overflow-x: auto; padding: 6px; }
+  .arch { width: auto; white-space: nowrap; }
+  .arch .k { display: none; }
+  .project, .doc { padding: 20px; }
+}
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 28px); }
+  .tl li { flex-direction: column; gap: 4px; }
+  .tl .yr { align-self: flex-start; }
+  .resumen .panel { padding: 22px; }
+  .pages { padding: 8px; height: 74vh; }
+  .lb .bar { flex-direction: column; }
+}
+
+/* Panel lateral (diseño 5) */
+.side { position: fixed; inset: 0 auto 0 0; width: 300px; z-index: 20; display: flex; flex-direction: column; gap: 36px; padding: 40px 24px 28px;
+  background: #17191c; color: #e9e8e4; overflow-y: auto; scrollbar-width: none; }
+.side::-webkit-scrollbar { display: none; }
+.side-top { display: flex; flex-direction: column; gap: 18px; padding: 0 8px; }
+.side .avatar { width: 112px; height: 112px; font-size: 24px; color: #8b8a85; background: #24272b; box-shadow: 0 0 0 4px #17191c, 0 0 0 5px rgba(255, 255, 255, .14); }
+.side .name { display: block; color: #fff; font-size: 21px; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; text-decoration: none; }
+.side-role { color: #9c9b96; font-size: 14px; margin-top: 6px; }
+.side nav.tabs { display: flex; flex-direction: column; gap: 2px; overflow: visible; }
+.side nav.tabs a { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 10px; white-space: normal; transition: background .2s; }
+.side nav.tabs a b { color: #d9d8d3; font-weight: 500; font-size: 15px; }
+.side nav.tabs a small { color: #85847f; font-size: 12.5px; margin-top: 2px; }
+.side nav.tabs a:hover { background: rgba(255, 255, 255, .05); }
+.side nav.tabs a[aria-current="page"] { background: rgba(255, 255, 255, .08); }
+.side nav.tabs a[aria-current="page"] b { color: #fff; }
+.side nav.tabs a[aria-current="page"] small { color: #9fc3cc; }
+.side-pie { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 18px 8px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.side .cv { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; height: 36px; padding: 0 14px; border-radius: 9px; background: #fff; color: #17191c;
+  font-size: 14px; font-weight: 500; text-decoration: none; transition: background .2s; }
+.side .cv:hover { background: #e6eef0; }
+.side .cv svg { width: 15px; height: 15px; }
+.redes { display: flex; gap: 4px; }
+.redes a { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: #a7a6a1; transition: background .2s, color .2s; }
+.redes a:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.redes svg { width: 18px; height: 18px; }
+.contenido { margin-left: 300px; min-height: 100vh; display: flex; flex-direction: column; }
+.contenido main { flex: 1; width: min(940px, 100% - 96px); }
+.contenido footer .wrap { width: min(940px, 100% - 96px); }
+.hero { display: block; padding: 40px 44px; }
+.hero::before { display: none; }
+.hero .kicker { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
+.hero .bio { font-size: 18.5px; line-height: 1.7; color: var(--ink); max-width: 720px; margin: 0; }
+footer { margin-top: 0; background: transparent; box-shadow: none; }
+footer .legal { border-top: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .side { position: static; width: auto; gap: 22px; padding: 24px 18px 18px; }
+  .side-top { flex-direction: row; align-items: center; gap: 16px; padding: 0 4px; }
+  .side .avatar { width: 72px; height: 72px; font-size: 18px; }
+  .side .name { font-size: 19px; }
+  .side nav.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .side-pie { padding: 14px 4px 0; }
+  .contenido { margin-left: 0; min-height: 0; }
+  .contenido main, .contenido footer .wrap { width: calc(100% - 32px); }
+  .hero { padding: 26px 22px; }
+  .hero .bio { font-size: 17px; }
+}
+
+/* ---- Terminaciones ---- */
+body { background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.panel, .win, .project, .doc, .chart, .archive, .empty { position: relative; }
+.panel::after, .win::after, .project::after, .doc::after, .chart::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9); }
+* { scrollbar-width: thin; scrollbar-color: #cfccc4 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #d4d1c9; border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background-color: #bdb9b0; }
+
+/* Aparición suave al bajar */
+.rv { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
+.rv.vis { opacity: 1; transform: none; }
+
+/* Etiqueta "Ampliar" sobre las imágenes */
+.plates .im, .chart .ph { position: relative; }
+.plates .im::after, .chart .ph::after { content: "Ampliar"; position: absolute; right: 12px; bottom: 12px; font-size: 12.5px; font-weight: 500;
+  color: var(--ink); background: rgba(255, 255, 255, .92); padding: 4px 10px; border-radius: 999px; box-shadow: var(--sh-2);
+  opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s var(--ease); }
+.plates figure:hover .im::after, .chart:hover .ph::after { opacity: 1; transform: none; }
+.chart .ph img { display: block; }
+
+/* Indicador de pestaña activa */
+
+
+/* Títulos de sección internos */
+.intro { padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.intro h1 { font-size: clamp(28px, 3.4vw, 36px); }
+
+/* Filtros de infografías en dos niveles */
+#f-coy { flex-direction: column; align-items: flex-start; gap: 10px; }
+#f-coy .ejes, #f-coy .temas { display: flex; flex-wrap: wrap; gap: 8px; }
+#f-coy .ejes button { font-size: 15px; font-weight: 500; padding: 7px 16px; }
+#f-coy .temas { padding: 10px 12px; background: var(--card); border-radius: 10px; box-shadow: 0 0 0 1px rgba(27, 29, 32, .06); }
+#f-coy .temas button { font-size: 13.5px; box-shadow: none; background: transparent; padding: 4px 10px; }
+#f-coy .temas button:hover { background: var(--soft); }
+#f-coy .temas button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.chart .ruta { font-size: 12.5px; font-weight: 500; color: var(--accent); margin-bottom: 4px; }
+.chart .ruta span { color: #b5b1a8; margin: 0 3px; }
+.vacio-coy .ejes-t { margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.vacio-coy .ejes-t + ul { margin-top: 8px; }
+
+/* Estado vacío de Infografías */
+.vacio-coy { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; margin-top: 28px; padding: 32px; background: var(--card);
+  border-radius: var(--r); box-shadow: 0 0 0 1px rgba(27, 29, 32, .06), var(--sh-1); max-width: 820px; }
+.vacio-coy svg { width: 100%; height: auto; }
+.vacio-coy h3 { font-size: 18px; margin-bottom: 6px; }
+.vacio-coy p { color: var(--gray); }
+.vacio-coy ul { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 14px 0 0; }
+.vacio-coy li { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--soft); color: var(--text); }
+
+/* Pie de página */
+footer { margin-top: 24px; background: var(--card); box-shadow: 0 -1px 0 var(--line); border: 0; }
+footer .pie { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 32px; padding: 44px 0 28px; }
+footer .pie h4 { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--ink); }
+footer .pie p { color: var(--gray); font-size: 14px; max-width: 34em; }
+footer .pie .marca { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+footer .pie .marca::before { content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--accent); }
+footer .pie ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 14px; }
+footer .pie a { color: var(--text); text-decoration: none; }
+footer .pie a:hover { color: var(--accent); }
+footer .legal { display: flex; justify-content: space-between; gap: 16px; padding: 16px 0 28px; border-top: 1px solid var(--soft); font-size: 13px; color: var(--gray); }
+.arriba { position: fixed; right: 20px; bottom: 20px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--card);
+  color: var(--ink); box-shadow: 0 0 0 1px var(--line), var(--sh-2); opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: opacity .3s, transform .3s var(--ease); z-index: 15; }
+.arriba.on { opacity: 1; pointer-events: auto; transform: none; }
+.arriba:hover { color: var(--accent); }
+.arriba svg { width: 18px; height: 18px; }
+
+@media (max-width: 860px) {
+  footer .pie { grid-template-columns: 1fr 1fr; }
+  footer .pie > div:first-child { grid-column: 1 / -1; }
+  .vacio-coy { grid-template-columns: 1fr; padding: 24px; }
+  .vacio-coy svg { max-width: 260px; }
+}
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+/* ===================== Pulido final ===================== */
+:root { --side: #15181b; }
+body { font-size: 16.5px; }
+.side { background: linear-gradient(180deg, #16191c 0%, #151b1e 60%, #13201f 100%); box-shadow: inset -1px 0 0 rgba(255, 255, 255, .04); gap: 30px; }
+.side .avatar { width: 120px; height: 120px; box-shadow: 0 0 0 4px #16191c, 0 0 0 5px rgba(159, 195, 204, .35), 0 18px 40px -12px rgba(0, 0, 0, .6); }
+.side .name { font-size: 22px; }
+.estado { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12.5px; font-weight: 500; color: #cfe3d6;
+  background: rgba(95, 177, 130, .12); padding: 4px 10px 4px 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(95, 177, 130, .25); }
+.estado i { width: 7px; height: 7px; border-radius: 50%; background: #5fb182; box-shadow: 0 0 0 3px rgba(95, 177, 130, .2); }
+.side nav.tabs a { flex-direction: row; align-items: flex-start; gap: 12px; padding: 11px 12px; }
+.side nav.tabs a .nt { display: flex; flex-direction: column; min-width: 0; }
+.side .ni { width: 18px; height: 18px; flex: none; margin-top: 2px; color: #7f7e79; transition: color .2s; }
+.side nav.tabs a:hover .ni { color: #c9c8c3; }
+.side nav.tabs a[aria-current="page"] { background: rgba(255, 255, 255, .075); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+.side nav.tabs a[aria-current="page"] .ni { color: #9fc3cc; }
+.side-pie { border-top-color: rgba(255, 255, 255, .07); }
+
+/* Encabezados de sección */
+.eyebrow { font-size: 13px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+.intro { padding-bottom: 28px; margin-bottom: 4px; }
+.intro h1 { font-size: clamp(30px, 3.6vw, 40px); letter-spacing: -.03em; }
+.intro .lead { font-size: 16.5px; line-height: 1.7; margin-top: 4px; }
+
+/* Presentación */
+.hero { padding: 44px 48px; }
+.hero .bio { font-size: 19.5px; line-height: 1.68; letter-spacing: -.005em; }
+.busco { margin-top: 30px; padding-top: 24px; }
+
+/* Resumen y tarjetas */
+.resumen .panel, .win, .project, .doc, .chart { transition: box-shadow .3s var(--ease), transform .3s var(--ease); }
+.resumen .panel:hover { box-shadow: 0 0 0 1px rgba(27, 29, 32, .07), var(--sh-2); }
+.sec { margin-top: 72px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+
+/* Llamado a contacto */
+.cta { display: flex; align-items: center; justify-content: space-between; gap: 28px; margin-top: 72px; padding: 34px 40px; border-radius: var(--r);
+  background: linear-gradient(135deg, #1b3d47 0%, var(--accent) 55%, #24606f 100%); color: #e7f0f2;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 24px 48px -28px rgba(31, 81, 96, .7); }
+.cta h2 { color: #fff; font-size: 24px; letter-spacing: -.02em; }
+.cta p { margin-top: 6px; color: #c9dde2; max-width: 520px; font-size: 15.5px; }
+.cta-b { display: flex; flex-wrap: wrap; gap: 10px; flex: none; }
+.cta .btn { background: rgba(255, 255, 255, .1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
+.cta .btn:hover { background: rgba(255, 255, 255, .18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.cta .btn.pri { background: #fff; color: var(--accent); box-shadow: 0 2px 8px -2px rgba(0, 0, 0, .3); }
+.cta .btn.pri:hover { background: #eef5f6; }
+
+.view { padding-bottom: 64px; }
+.contenido footer { background: transparent; box-shadow: none; margin-top: 0; }
+.contenido footer .legal { padding: 20px 0 28px; }
+
+
+/* Portada: tesis, capacidades y CV ampliado */
+.hero h1.tesis { font-size: clamp(25px, 2.6vw, 32px); line-height: 1.28; letter-spacing: -.028em; max-width: 760px; margin: 0 0 18px; color: var(--ink); }
+.hero .bio { font-size: 17.5px; color: var(--text); }
+.caps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.cap { background: var(--card); border-radius: var(--r); padding: 22px 20px 24px; box-shadow: 0 0 0 1px rgba(27, 29, 32, .06), var(--sh-1);
+  transition: box-shadow .3s var(--ease), transform .3s var(--ease); }
+.cap:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(27, 29, 32, .08), var(--sh-2); }
+.cap-i { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); margin-bottom: 14px; }
+.cap-i svg { width: 20px; height: 20px; }
+.cap h3 { font-size: 16px; margin-bottom: 6px; }
+.cap p { font-size: 14px; line-height: 1.55; color: var(--gray); }
+.resumen { align-items: start; }
+.col-d { display: grid; gap: 20px; }
+.tl em { display: block; font-style: normal; font-size: 14px; line-height: 1.55; color: var(--text); margin-top: 4px; max-width: 34em; }
+.tl li { padding-bottom: 20px; }
+.herr .sep { width: 1px; height: 22px; background: var(--line); padding: 0 !important; margin: 0 8px; box-shadow: none !important; }
+.herr .idi { margin-left: 0; }
+@media (max-width: 1180px) { .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .hero h1.tesis { font-size: 23px; } .herr .sep { display: none; } .herr .idi { width: 100%; margin-top: 6px; } }
+@media (max-width: 560px) { .caps { grid-template-columns: 1fr; } }
+
+.hero .bio-2 { margin-top: 12px; font-size: 16px; color: var(--gray); }
+
+
+/* Automatización */
+.auto-bar { display: grid; grid-template-columns: minmax(240px, 1fr) auto auto auto; align-items: end; gap: 14px 16px; margin-top: 28px; padding: 18px 20px; }
+.auto-bar input { width: 152px; }
+.auto-bar label { display: grid; gap: 5px; font-size: 12.5px; font-weight: 500; color: var(--gray); }
+.auto-bar select, .auto-bar input { font: inherit; font-size: 14.5px; color: var(--ink); height: 38px; padding: 0 12px; border: 0; border-radius: 9px;
+  background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.auto-bar select { width: 100%; min-width: 0; padding-right: 34px; appearance: none; cursor: pointer; font-weight: 500;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c7076' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 16px; }
+.auto-bar select:focus, .auto-bar input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.auto-bar .rangos { height: 38px; align-items: center; }
+.auto-pie { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-top: 14px; }
+#a-bajar { flex: none; height: 36px; font-size: 14px; }
+.rangos { display: inline-flex; padding: 3px; gap: 2px; border-radius: 9px; background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.rangos button { font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: 7px; color: var(--gray); }
+.rangos button:hover { color: var(--ink); }
+.rangos button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.auto-info { margin: 2px 2px 0; font-size: 14px; color: var(--gray); max-width: 820px; }
+.auto-info span { color: var(--text); font-weight: 500; }
+.auto-grid { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 20px; margin-top: 18px; align-items: start; }
+.auto-tabla { max-height: 460px; overflow: auto; padding: 0; }
+.auto-tabla table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+.auto-tabla th { position: sticky; top: 0; z-index: 1; background: var(--card); text-align: left; font-size: 12.5px; font-weight: 600; color: var(--gray);
+  padding: 12px 16px; box-shadow: 0 1px 0 var(--line); }
+.auto-tabla th:last-child, .auto-tabla td:last-child { text-align: right; }
+.auto-tabla td { padding: 8px 16px; border-bottom: 1px solid var(--soft); color: var(--text); }
+.auto-tabla tbody tr:first-child td { color: var(--ink); font-weight: 600; }
+.auto-tabla tbody tr:hover td { background: #fafaf7; }
+.auto-tabla .vacia { text-align: center !important; color: var(--gray); padding: 24px; }
+.auto-graf { padding: 14px 10px 6px; }
+.graf { position: relative; }
+.graf svg { width: 100%; height: auto; display: block; }
+.graf text { font-size: 11px; fill: var(--gray); font-variant-numeric: tabular-nums; }
+.graf .gl { stroke: #eceae4; }
+.graf .ln { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.graf .cx { stroke: #b9b6ae; stroke-dasharray: 3 3; }
+.graf .cp { fill: #fff; stroke: var(--accent); stroke-width: 2; }
+.tip { position: absolute; transform: translate(-50%, -130%); pointer-events: none; white-space: nowrap; font-size: 12.5px; color: var(--gray);
+  background: var(--card); padding: 5px 10px; border-radius: 8px; box-shadow: 0 0 0 1px var(--line), var(--sh-2); }
+.tip b { color: var(--ink); margin-right: 4px; }
+.windows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.win .pic.mini { display: grid; place-items: center; padding: 10px 16px; background: linear-gradient(180deg, #f8f7f3, #efede7); }
+.win .pic.mini svg { width: 100%; height: 100%; }
+@media (max-width: 900px) {
+  .auto-grid { grid-template-columns: 1fr; }
+  .auto-graf { order: -1; }
+  .auto-tabla { max-height: 340px; }
+  .auto-bar { grid-template-columns: 1fr 1fr; }
+  .auto-bar .var, .auto-bar .rangos { grid-column: 1 / -1; }
+  .auto-bar input { width: 100%; }
+  .auto-pie { flex-direction: column; gap: 10px; }
+  .windows { grid-template-columns: 1fr; }
+}
+
+/* Lectura cómoda en pantallas grandes */
+@media (min-width: 1500px) { .contenido main, .contenido footer .wrap { width: min(1040px, 100% - 120px); } }
+@media (max-width: 900px) {
+  .estado { margin-top: 8px; white-space: nowrap; font-size: 12px; }
+  .side .avatar { width: 76px; height: 76px; font-size: 18px; flex: none; }
+  .side .name { font-size: 19px; }
+  .side nav.tabs a { padding: 9px 10px; gap: 10px; }
+  .hero { padding: 28px 22px; }
+  .hero .bio { font-size: 17.5px; }
+  .cta { flex-direction: column; align-items: flex-start; padding: 26px 22px; margin-top: 48px; }
+}
+/* Impresión: se imprime solo el contenido */
+@media print {
+  .side, .arriba, .filters, .toolbar { display: none !important; }
+  .contenido { margin: 0; } body { background: #fff; }
+  .panel, .win, .project, .doc, .chart { box-shadow: 0 0 0 1px #ddd !important; }
+  .cta { background: none; color: #000; box-shadow: 0 0 0 1px #ddd; } .cta h2, .cta p { color: #000; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="side-top">
+    <div class="avatar" id="photo" aria-label="Foto de Claudio Jesús Robles Alvarez"><span>CJR</span></div>
+    <div class="side-id">
+      <a href="#inicio" class="name">Claudio Jesús<br>Robles Alvarez</a>
+      <p class="side-role">Economista · Buenos Aires</p>
+      <p class="estado"><i></i>Abierto a nuevas oportunidades</p>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Secciones">
+      <a href="#inicio" data-v="inicio" data-icon="1" data-t="Inicio"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg><span class="nt"><b>Inicio</b><small>Presentación</small></span></a>
+      <a href="#infografias" data-v="infografias" data-icon="1" data-t="Infografías"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span class="nt"><b>Infografías</b><small>Coyuntura económica y social</small></span></a>
+      <a href="#informe" data-v="informe" data-icon="1" data-t="Informe financiero diario"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 17l3-3 2 2 3-4"/></svg><span class="nt"><b>Informe financiero diario</b><small>Tesoro Nacional y BCRA</small></span></a>
+      <a href="#powerbi" data-v="powerbi" data-icon="1" data-t="Proyectos BI"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="nt"><b>Proyectos BI</b><small>Tableros en Power BI</small></span></a>
+      <a href="#automatizacion" data-v="automatizacion" data-icon="1" data-t="Automatización"><svg class="ni" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 3v5h5"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 21v-5h-5"/></svg><span class="nt"><b>Automatización</b><small>Series económicas en Python</small></span></a>
+    </nav>
+  <div class="side-pie">
+    <a class="cv" href="perfil/CV_Jesus_Robles_Alvarez.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar CV</a>
+    <div class="redes">
+      <a href="mailto:jesusrobles3500@gmail.com" aria-label="Correo" title="jesusrobles3500@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      <a href="https://www.linkedin.com/in/jesusrobles824" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+      <a href="https://github.com/jesusrobles824" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.6 4.6 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.4 4.9 1.7 4.9 1.7a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.7c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.3V21"/></svg></a>
+    </div>
+  </div>
+</aside>
+<div class="contenido">
+
+<main class="wrap">
+
+<!-- Inicio -->
+<section class="view" id="v-inicio">
+  <div class="hero panel">
+    <p class="kicker">Presentación</p>
+    <h1 class="tesis">Economista orientado al análisis económico, financiero y de datos.</h1>
+    <p class="bio">Soy economista (UNT) y me encuentro finalizando la Maestría en Economía en la Universidad Torcuato Di Tella. Actualmente me desempeño de manera independiente en análisis de datos; antes trabajé como analista económico, automatizando la descarga y el procesamiento de datos, desarrollando herramientas de valuación de renta fija y variable y colaborando en la elaboración de informes de coyuntura. Fui auxiliar docente en la UTDT durante cuatro años.</p>
+    <p class="bio bio-2">También me interesa la investigación: fui becario de investigación del CIUNT (Universidad Nacional de Tucumán) y cuento con un trabajo publicado en los Anales de la Asociación Argentina de Economía Política (AAEP).</p>
+    <div class="busco">
+      <p>Busco oportunidades para desempeñarme en:</p>
+      <ul class="tags"><li>Consultoría económica</li><li>Sector financiero</li><li>Análisis de datos</li><li>Docencia universitaria y terciaria</li></ul>
+    </div>
+  </div>
+
+  <div class="caps"><div class="cap"><span class="cap-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Coyuntura económica</h3><p>Seguimiento de actividad, precios, empleo y variables sociales con datos del INDEC y el BCRA.</p></div><div class="cap"><span class="cap-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2 2.6 5 3.3 5 1.4 5 3.4-2.2 3.3-5 3.3-5-1.2-5-3.3"/></svg></span><h3>Renta fija</h3><p>Valuación de bonos del Tesoro y del BCRA: TIR, duración, curvas y un informe diario de mercado.</p></div><div class="cap"><span class="cap-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></span><h3>Automatización y datos</h3><p>Uso de Python para automatizar la descarga y el procesamiento de datos económicos de fuentes oficiales como el BCRA y el INDEC.</p></div><div class="cap"><span class="cap-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></span><h3>Proyectos BI</h3><p>Tableros en Power BI de punta a punta: carga y limpieza en Power Query, modelo de datos, medidas en DAX y diseño.</p></div></div>
+
+  <div class="resumen">
+    <div class="panel"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Experiencia</h2><ul class="tl">
+      <li><div><b>Analista de datos</b><span>Independiente</span><em>Limpieza y análisis de bases de datos, tableros en Power BI y reportes de indicadores de negocio.</em></div><span class="yr">2025 – hoy</span></li>
+      <li><div><b>Profesor auxiliar</b><span>Universidad Torcuato Di Tella</span><em>Economía I (Microeconomía) y Economía II (Macroeconomía): clases prácticas, colaboración en la elaboración de evaluaciones y corrección de exámenes.</em></div><span class="yr">2022 – 2025</span></li>
+      <li><div><b>Analista económico</b><span>Estudio Venecia y Asociados</span><em>Automatización de la descarga y el procesamiento de datos del BCRA y el INDEC, tableros en Power BI, calculadoras de renta fija y variable y colaboración en informes de coyuntura.</em></div><span class="yr">2021 – 2022</span></li>
+    </ul></div>
+    <div class="col-d">
+      <div class="panel"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c2.5 2 7.5 2 10 0v-5"/></svg>Formación</h2><ul class="tl">
+        <li><div><b>Maestría en Economía</b><span>Universidad Torcuato Di Tella</span></div><span class="yr">En finalización</span></li>
+        <li><div><b>Licenciatura en Economía</b><span>Universidad Nacional de Tucumán</span></div><span class="yr">2024</span></li>
+      </ul></div>
+      <div class="panel"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/></svg>Investigación</h2><ul class="tl">
+        <li><div><b>Becario de investigación CIUNT</b><span>Convergencia en el desarrollo entre provincias argentinas y federalismo fiscal</span></div><span class="yr">2021 – 2022</span></li>
+        <li><div><b>Publicación en los Anales de la AAEP</b><span>«Convergencia en el desarrollo: evidencia para las provincias argentinas». Asociación Argentina de Economía Política, N.º 4516</span></div><span class="yr">2021</span></li>
+      </ul></div>
+    </div>
+    <div class="panel herr"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/></svg>Herramientas</h2><span>Python</span><span>Power BI</span><span>R</span><span>Stata</span><span>SQL</span><span>Excel</span><span>LaTeX</span><span class="sep" aria-hidden="true"></span><h2 class="idi">Idiomas</h2><span>Español nativo</span><span>Inglés intermedio</span></div>
+  </div>
+
+  <div class="sec"><h2>Trabajos</h2><p>Infografías, informes y proyectos que publico</p></div>
+  <div class="windows">
+    <a class="win" href="#infografias">
+      <div class="pic vacio" id="w-coy-pic"><span>Próximamente</span></div>
+      <div class="win-t"><h3>Infografías de coyuntura</h3>
+      <p>Coyuntura en gráficos. Sociales: trabajo, salarios, pobreza y canastas. Economía: actividad, precios, comercio y cuentas nacionales.</p><span class="mas">Ver infografías</span></div>
+    </a>
+    <a class="win" href="#informe">
+      <div class="pic papel"><img id="w-inf-img" alt=""></div>
+      <div class="win-t"><h3>Informe financiero diario</h3>
+      <p id="w-inf">Instrumentos del Tesoro Nacional y del BCRA: precios de cierre, TIR, duración y variaciones.</p><span class="mas">Leer el informe</span></div>
+    </a>
+    <a class="win" href="#powerbi">
+      <div class="pic"><img id="w-bi-img" src="proyectos_bi/contabilidad/1_estado-de-resultados.jpg" alt="" loading="lazy"></div>
+      <div class="win-t"><h3>Proyectos BI</h3>
+      <p id="w-bi">Tableros en Power BI de contabilidad, ventas y e-commerce: Power Query, modelo de datos y DAX.</p><span class="mas">Ver proyectos</span></div>
+    </a>
+    <a class="win" href="#automatizacion">
+      <div class="pic mini"><svg viewBox="0 0 320 200" aria-hidden="true"><g stroke="#e3e1db"><path d="M24 160h272M24 120h272M24 80h272M24 40h272"/></g>
+        <path d="M24 150 60 142 96 146 132 120 168 112 204 86 240 78 276 52 296 46 296 160 24 160Z" fill="#1f5160" opacity=".1"/>
+        <path d="M24 150 60 142 96 146 132 120 168 112 204 86 240 78 276 52 296 46" fill="none" stroke="#1f5160" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="296" cy="46" r="5" fill="#fff" stroke="#1f5160" stroke-width="2.5"/></svg></div>
+      <div class="win-t"><h3>Automatización</h3>
+      <p id="w-auto">Más de 20 series del BCRA (tipo de cambio, reservas, tasas, agregados monetarios, depósitos y préstamos) que se actualizan solas todos los días.</p><span class="mas">Ver series</span></div>
+    </a>
+  </div>
+  <div class="cta">
+    <div><h2>¿Conversamos?</h2><p>Estoy disponible para entrevistas y propuestas en consultoría económica, sector financiero, análisis de datos y docencia universitaria y terciaria.</p></div>
+    <div class="cta-b">
+      <a class="btn pri" href="mailto:jesusrobles3500@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Escribime</a>
+      <a class="btn" href="https://www.linkedin.com/in/jesusrobles824" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="perfil/CV_Jesus_Robles_Alvarez.pdf" download>Descargar CV</a>
+    </div>
+  </div>
+</section>
+
+<!-- Proyectos Power BI -->
+<section class="view" id="v-powerbi">
+  <div class="intro">
+    <p class="eyebrow">Tableros en Power BI</p>
+    <h1>Proyectos BI</h1>
+    <p class="lead">Tableros hechos de punta a punta: carga y limpieza en Power Query, modelo de datos, medidas en DAX y diseño. Cada proyecto se puede ver en PDF o descargar.</p>
+  </div>
+  <div class="filters" id="f-pbi" role="group" aria-label="Filtrar por tema"></div>
+  <div id="projects"></div>
+</section>
+
+<!-- Automatización -->
+<section class="view" id="v-automatizacion">
+  <div class="intro">
+    <p class="eyebrow">Series económicas en Python</p>
+    <h1>Automatización</h1>
+    <p class="lead">Series económicas que se descargan y actualizan solas todos los días desde las fuentes oficiales, con un script en Python que corre en GitHub Actions. Elegí la variable y el período.</p>
+  </div>
+  <div class="auto-bar panel">
+    <label class="var">Variable<select id="a-var" aria-label="Elegir variable"></select></label>
+    <div class="rangos" id="a-rangos" role="group" aria-label="Período"></div>
+    <label class="fch">Desde<input type="date" id="a-d1"></label>
+    <label class="fch">Hasta<input type="date" id="a-d2"></label>
+  </div>
+  <div class="auto-pie"><p class="auto-info" id="a-info"></p><button class="btn" type="button" id="a-bajar">Descargar período <span class="ext">.csv</span></button></div>
+  <div class="auto-grid">
+    <div class="auto-tabla panel"><table><thead><tr><th>Fecha</th><th id="a-th">Valor</th></tr></thead><tbody id="a-tbody"></tbody></table></div>
+    <div class="auto-graf panel"><div class="graf" id="a-graf"><div class="msg">Cargando…</div></div></div>
+  </div>
+</section>
+
+<!-- Informe financiero -->
+<section class="view" id="v-informe">
+  <div class="intro">
+    <p class="eyebrow">Tesoro Nacional y BCRA</p>
+    <h1>Informe financiero diario</h1>
+    <p class="lead">Instrumentos del Tesoro Nacional y del BCRA con precios de cierre de BYMA: rendimiento, duración y variaciones. Se actualiza cada día hábil.</p>
+  </div>
+  <div class="reader">
+    <aside class="archive" aria-label="Archivo de informes">
+      <div class="filters" id="f-inf" role="group" aria-label="Filtrar por tema" style="margin:0 0 10px"></div>
+      <div id="arch"></div>
+    </aside>
+    <article class="doc">
+      <h2 id="d-title">Informe</h2>
+      <p class="meta" id="d-meta"></p>
+      <p class="sum" id="d-sum"></p>
+      <div class="toolbar">
+        <span id="d-page">—</span>
+        <div class="tools">
+          <button id="z-out" aria-label="Alejar">−</button><span id="z-val">100%</span><button id="z-in" aria-label="Acercar">+</button>
+          <button id="z-fit">Ajustar</button>
+          <a id="d-dl" download>Descargar</a>
+        </div>
+      </div>
+      <div class="pages" id="pages"><div class="msg">Cargando…</div></div>
+      <p class="note">Elaboración propia con datos de BYMA y BCRA. No es una recomendación de inversión.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Infografías -->
+<section class="view" id="v-infografias">
+  <div class="intro">
+    <p class="eyebrow">Coyuntura económica y social</p>
+    <h1>Infografías</h1>
+    <p class="lead">Indicadores sociales y económicos de la Argentina en gráficos, actualizados con cada nueva publicación del INDEC, el BCRA y otros organismos oficiales. Elegí un eje, Sociales o Economía, y después el tema que te interese.</p>
+  </div>
+  <div class="filters" id="f-coy" role="group" aria-label="Filtrar por tema"></div>
+  <div class="charts" id="charts"></div>
+</section>
+
+<!-- Sobre mí -->
+</main>
+
+<footer><div class="wrap legal"><span>© <span class="num" id="anio"></span> Claudio Jesús Robles Alvarez</span><span>Elaboración propia con datos de fuentes oficiales.</span></div></footer>
+</div>
+<a class="arriba" href="#" aria-label="Volver arriba"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
+<dialog class="lb" id="lb" aria-label="Imagen ampliada">
+  <img id="lb-img" alt="">
+  <div class="bar">
+    <p><b id="lb-t"></b> <span id="lb-p"></span></p>
+    <nav><button id="lb-prev">Anterior</button><button id="lb-next">Siguiente</button><button id="lb-x">Cerrar</button></nav>
+  </div>
+</dialog>
+
+<script src="assets/lib/pdf.min.js"></script>
+<script type="module">
+"use strict";
+
+/* =====================================================================
+   El sitio lee solo lo que hay en las carpetas del repositorio:
+     proyectos_bi/<proyecto>/  informes_pdf/  infografias/  foto/  perfil/
+   Usa la lista pública de archivos de GitHub, así que no hay nada que editar.
+   ===================================================================== */
+const IMG = /\.(jpe?g|png|webp|gif|svg)$/i;
+async function archivosDelRepo() {
+  const host = location.hostname;
+  if (!host.endsWith(".github.io")) throw new Error("fuera de GitHub Pages");
+  const owner = host.split(".")[0];
+  const seg = location.pathname.split("/").filter(Boolean)[0];
+  const repo = seg && !seg.includes(".") ? seg : host;
+  const clave = `arbol:${owner}/${repo}`;
+  try { const c = JSON.parse(sessionStorage.getItem(clave)); if (c && Date.now() - c.t < 5 * 60e3) return c.paths; } catch (e) {}
+  const api = `https://api.github.com/repos/${owner}/${repo}`;
+  const info = await (await fetch(api)).json();
+  const arbol = await (await fetch(`${api}/git/trees/${info.default_branch || "main"}?recursive=1`)).json();
+  if (!arbol.tree) throw new Error("sin acceso a la lista de archivos");
+  const paths = arbol.tree.filter((x) => x.type === "blob").map((x) => x.path);
+  try { sessionStorage.setItem(clave, JSON.stringify({ t: Date.now(), paths })); } catch (e) {}
+  return paths;
+}
+async function texto(ruta) {
+  try { const r = await fetch(encodeURI(ruta)); return r.ok ? await r.text() : ""; } catch (e) { return ""; }
+}
+const utiles = (t) => t.split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+const tabla = (t) => Object.fromEntries(utiles(t).filter((l) => l.includes("|")).map((l) => { const p = l.split("|").map((x) => x.trim()); return [p[0], p.slice(1)]; }));
+const nombre = (r) => r.split("/").pop();
+const sinExt = (n) => n.replace(/\.[^.]+$/, "");
+const humano = (n) => { const t = sinExt(n).replace(/^\d+[_\-\s]*/, "").replace(/[_\-]+/g, " ").trim(); return t ? t[0].toUpperCase() + t.slice(1) : n; };
+const fechaDe = (n) => { const m = sinExt(n).match(/^(\d{4}-\d{2}(?:-\d{2})?)[_\-\s]*(.*)$/); return m ? [m[1], humano(m[2])] : ["", humano(n)]; };
+
+async function leerCarpetas() {
+  const paths = await archivosDelRepo();
+  const en = (dir) => paths.filter((p) => p.startsWith(dir + "/"));
+  // Perfil
+  const perfil = { foto: en("foto").find((p) => p.split("/").length === 2 && IMG.test(p)) || en("perfil").find((p) => /^perfil\/foto\./i.test(p) && IMG.test(p)) || "",
+    cv: en("perfil").find((p) => /\.pdf$/i.test(p)) || "" };
+  // Proyectos BI
+  const carpetas = [...new Set(en("proyectos_bi").map((p) => p.split("/")[1]).filter((c, i, a) => en("proyectos_bi").some((p) => p.split("/").length === 3 && p.split("/")[1] === c)))];
+  const proyectos = (await Promise.all(carpetas.map(async (c) => {
+    const base = `proyectos_bi/${c}/`, archivos = paths.filter((p) => p.startsWith(base) && p.split("/").length === 3);
+    const txt = await texto(base + "proyecto.txt"), d = {}, hojasTxt = tabla(txt);
+    utiles(txt).filter((l) => !l.includes("|") && l.includes(":")).forEach((l) => { const i = l.indexOf(":"); d[l.slice(0, i).trim().toLowerCase()] = l.slice(i + 1).trim(); });
+    const imgs = archivos.filter((p) => IMG.test(p)).map(nombre).sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+    const orden = [...Object.keys(hojasTxt).filter((n) => imgs.includes(n)), ...imgs.filter((n) => !(n in hojasTxt))];
+    const series = utiles(txt).filter((l) => /^serie\s*:/i.test(l)).map((l) => {
+      const q = l.replace(/^serie\s*:\s*/i, "").split("|").map((x) => x.trim());
+      return { archivo: base + q[0], nombre: q[1] || humano(q[0]), unidad: q[2] || "" };
+    }).filter((x) => archivos.includes(x.archivo));
+    const CODIGO = /\.(py|ipynb|r|rmd|sql|do|m|js|xlsx|xlsm|csv|zip)$/i;
+    const otros = archivos.filter((p) => CODIGO.test(p)).map((p) => ({ ruta: p, nombre: nombre(p), ext: p.split(".").pop().toLowerCase() }));
+    if (!orden.length && !otros.length) return null;
+    const pbi = archivos.find((p) => /\.pbix$/i.test(p)) || archivos.find((p) => /\.pbit$/i.test(p)) || "";
+    const pdf = archivos.find((p) => /\.pdf$/i.test(p)) || "";
+    return { titulo: d.titulo || humano(c), tema: d.tema || humano(c), fecha: d.fecha || "", datos: d.datos || "",
+      herramientas: (d.tecnicas || "").split(",").map((x) => x.trim()).filter(Boolean), resumen: d.resumen || "", pbi, pdf, otros, series,
+      hojas: orden.map((n) => ({ titulo: hojasTxt[n]?.[0] || humano(n), resumen: hojasTxt[n]?.[1] || "", imagen: base + n })) };
+  }))).filter(Boolean);
+  // Informes en PDF
+  const infTxt = tabla(await texto("informes_pdf/informes.txt"));
+  const informes = en("informes_pdf").filter((p) => /\.pdf$/i.test(p) && p.split("/").length === 2).map((p) => {
+    const n = nombre(p), [f, t] = fechaDe(n), i = infTxt[n] || [], renta = /renta/i.test(n);
+    return { fecha: f, tema: renta ? "Renta fija" : "Informe", titulo: i[0] || (renta ? "Informe de Renta Fija" : t), resumen: i[1] || "", archivo: p };
+  });
+  // Infografías: infografias/<eje>/<tema>/ con imágenes y un titulos.txt por tema
+  const orden = (a, b) => a.localeCompare(b, "es", { numeric: true });
+  const titulos = (txt) => {             // "archivo.png : Título | fuente | descripción"
+    const out = {}; let tema = "";
+    utiles(txt).forEach((l) => {
+      const m = l.match(/^(.+?\.(?:png|jpe?g|webp|gif|svg))\s*[:|]\s*(.*)$/i);
+      if (m) { const p = m[2].split("|").map((x) => x.trim()); out[m[1].trim()] = p; }
+      else if (/^tema\s*:/i.test(l)) tema = l.split(":").slice(1).join(":").trim();
+    });
+    return { out, tema };
+  };
+  const ejesDir = [...new Set(en("infografias").filter((p) => p.split("/").length === 4).map((p) => p.split("/")[1]))].sort(orden);
+  const ejes = [];
+  const infografias = [];
+  for (const e of ejesDir) {
+    const ejeTxt = utiles(await texto(`infografias/${e}/eje.txt`))[0];
+    const eje = ejeTxt ? ejeTxt.replace(/^eje\s*:\s*/i, "").trim() : humano(e);
+    const temasDir = [...new Set(paths.filter((p) => p.startsWith(`infografias/${e}/`) && p.split("/").length === 4).map((p) => p.split("/")[2]))].sort(orden);
+    const temas = [];
+    await Promise.all(temasDir.map(async (t, k) => {
+      const base = `infografias/${e}/${t}/`, { out, tema: nom } = titulos(await texto(base + "titulos.txt"));
+      const tema = nom || humano(t);
+      const imgs = paths.filter((p) => p.startsWith(base) && p.split("/").length === 4 && IMG.test(p));
+      if (!imgs.length) return;
+      temas[k] = tema;
+      imgs.forEach((p) => { const n = nombre(p), [f, tt] = fechaDe(n), i = out[n] || [];
+        infografias.push({ fecha: f, titulo: i[0] || tt, eje, tema, fuente: i[1] || "", resumen: i[2] || "", imagen: p }); });
+    }));
+    const usados = temas.filter(Boolean);
+    if (usados.length) ejes.push({ eje, temas: usados });
+  }
+  // Automatización: automatizacion/series.txt + automatizacion/datos/*.csv
+  const autoTxt = utiles(await texto("automatizacion/series.txt")).filter((l) => l.includes("|"))
+    .map((l) => l.split("|").map((x) => x.trim()));
+  const csvs = paths.filter((p) => /^automatizacion\/datos\/[^/]+\.csv$/i.test(p));
+  const auto = [...autoTxt.filter((q) => csvs.includes("automatizacion/datos/" + q[0])).map((q) => ({ archivo: "automatizacion/datos/" + q[0], nombre: q[1] || humano(q[0]), unidad: q[2] || "", fuente: q[3] || "", desc: q[4] || "", grupo: q[5] || "" })),
+    ...csvs.filter((c) => !autoTxt.some((q) => "automatizacion/datos/" + q[0] === c)).map((c) => ({ archivo: c, nombre: humano(nombre(c)), unidad: "", fuente: "", desc: "", grupo: "Otras series" }))];
+  return { perfil, proyectos, informes, infografias, ejes, auto };
+}
+let DATOS = { perfil: {}, proyectos: [], informes: [], infografias: [] };
+try { DATOS = await leerCarpetas(); } catch (e) { console.warn("No se pudo leer la lista de archivos:", e.message); }
+window.PERFIL = DATOS.perfil;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const MES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const fecha = (f) => { const [a, m, d] = String(f).split("-").map(Number); return d ? `${d} ${MES[m - 1].slice(0, 3)} ${a}` : `${MES[m - 1]} ${a}`; };
+const fechaLarga = (f) => { const [a, m, d] = String(f).split("-").map(Number); return d ? `${d} de ${MES[m - 1]} de ${a}` : `${MES[m - 1]} de ${a}`; };
+const byDate = (a, b) => String(b.fecha || "").localeCompare(String(a.fecha || ""));
+const INF = DATOS.informes.slice().sort(byDate);
+const PRO = DATOS.proyectos.slice().sort(byDate);
+const COY = DATOS.infografias.slice().sort((a, b) => (b.fecha || "0").localeCompare(a.fecha || "0"));
+$("#anio").textContent = new Date().getFullYear();
+
+/* Foto: solo aparece si el archivo existe */
+(() => { const P = window.PERFIL || {};
+  if (P.cv) document.querySelectorAll('a[href$="CV_Jesus_Robles_Alvarez.pdf"]').forEach((a) => a.href = P.cv);
+  if (PRO[0]?.hojas?.[0]) $('#w-bi-img').src = PRO[0].hojas[0].imagen;
+  if (!P.foto) return;
+  const im = new Image(); im.alt = "Claudio Jesús Robles Alvarez";
+  im.onload = () => { $("#photo").replaceChildren(im); }; im.src = P.foto; })();
+
+/* Portada de un PDF: su primera página, dibujada en el navegador */
+async function portadaPDF(ruta) {
+  try { if (!window.pdfjsLib) return ""; pdfjsLib.GlobalWorkerOptions.workerSrc = "assets/lib/pdf.worker.min.js";
+    const doc = await pdfjsLib.getDocument(ruta).promise, pg = await doc.getPage(1), v = pg.getViewport({ scale: 1 });
+    const vp = pg.getViewport({ scale: 600 / v.width }), c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+    await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; return c.toDataURL("image/jpeg", .85); } catch (e) { return ""; }
+}
+
+/* Ventanas del inicio */
+(() => {
+  if (INF[0]) { $("#w-inf").textContent = `Instrumentos del Tesoro Nacional y del BCRA al cierre: TIR, duración y variaciones. Último informe: ${fechaLarga(INF[0].fecha)}.`;
+    portadaPDF(INF[0].archivo).then((u) => { if (u) $("#w-inf-img").src = u; }); }
+  if (COY[0]) { const b = $("#w-coy-pic"); b.classList.remove("vacio"); b.innerHTML = `<img src="${esc(encodeURI(COY[0].imagen))}" alt="" loading="lazy">`; }
+})();
+
+/* Filtros */
+function filters(box, items, onPick, orden) {
+  const usados = new Set(items.map((x) => x.tema));
+  const temas = orden ? orden.filter((t) => usados.has(t)) : [...usados];
+  if (temas.length < 2) { box.remove(); return; }
+  box.innerHTML = ["Todos", ...temas].map((t, i) => `<button aria-pressed="${i === 0}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+  box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return;
+    box.querySelectorAll("button").forEach((c) => c.setAttribute("aria-pressed", c === b)); onPick(b.dataset.t); });
+}
+
+/* Imagen ampliada */
+let set = [], at = 0;
+function lb(s, i) { set = s; at = (i + s.length) % s.length; const v = set[at];
+  $("#lb-img").src = v.imagen; $("#lb-img").alt = v.titulo; $("#lb-t").textContent = v.titulo; $("#lb-p").textContent = v.resumen || "";
+  $("#lb-prev").hidden = $("#lb-next").hidden = set.length < 2; if (!$("#lb").open) $("#lb").showModal(); }
+$("#lb-prev").onclick = () => lb(set, at - 1); $("#lb-next").onclick = () => lb(set, at + 1); $("#lb-x").onclick = () => $("#lb").close();
+$("#lb").addEventListener("click", (e) => { if (e.target.id === "lb") $("#lb").close(); });
+document.addEventListener("keydown", (e) => { if (!$("#lb").open) return; if (e.key === "ArrowRight") lb(set, at + 1); if (e.key === "ArrowLeft") lb(set, at - 1); });
+
+/* Proyectos */
+function renderProjects(tema) {
+  $("#projects").innerHTML = PRO.map((p, k) => [p, k]).filter(([p]) => tema === "Todos" || p.tema === tema).map(([p, k]) => {
+    const h = p.hojas || [];
+    const fig = (x, i) => `<figure data-p="${k}" data-i="${i}" tabindex="0" role="button" aria-label="Ampliar ${esc(x.titulo)}">
+      <div class="im"><img src="${esc(x.imagen)}" alt="${esc(p.titulo)}: ${esc(x.titulo)}" loading="lazy"></div>
+      <figcaption><b>${esc(x.titulo)}.</b> ${esc(x.resumen || "")}</figcaption></figure>`;
+    const meta = [p.tema, p.datos && `Datos: ${p.datos}`, p.fecha && fechaLarga(p.fecha)].filter(Boolean).join(" · ");
+    const chips = (p.herramientas || []).length ? `<ul class="chips">${p.herramientas.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : "";
+    const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+    const tam = (r) => r.split("/").pop();
+    const descargas = (p.pbi || p.pdf || (p.otros || []).length) ? `<div class="links descargas">
+      ${p.pdf ? `<a class="btn" href="${esc(p.pdf)}" target="_blank" rel="noopener">${ic('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/>')}Ver reporte en PDF</a>` : ""}
+      ${p.pbi ? `<a class="btn" href="${esc(p.pbi)}" download>${ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}Descargar Power BI <span class="ext">.${esc(p.pbi.split(".").pop().toLowerCase())}</span></a>` : ""}
+      ${(p.otros || []).map((o) => `<a class="btn" href="${esc(encodeURI(o.ruta))}" download>${ic('<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>')}${esc(o.nombre.replace(/\.[^.]+$/, ""))} <span class="ext">.${esc(o.ext)}</span></a>`).join("")}
+    </div>` : "";
+    return `<article class="project"><div class="col"><h2>${esc(p.titulo)}</h2><p class="meta">${esc(meta)}</p>${chips}<p>${esc(p.resumen)}</p></div>${descargas}
+      ${h.length ? `<div class="plates">${fig(h[0], 0)}<div class="rest">${h.slice(1).map((x, j) => fig(x, j + 1)).join("")}</div></div>` : ""}</article>`;
+  }).join("");
+}
+function openPlate(f) { const p = PRO[+f.dataset.p]; lb(p.hojas.map((h) => ({ imagen: h.imagen, titulo: h.titulo, resumen: h.resumen })), +f.dataset.i); }
+$("#projects").addEventListener("click", (e) => { const f = e.target.closest("figure"); if (f) openPlate(f); });
+$("#projects").addEventListener("keydown", (e) => { const f = e.target.closest("figure"); if (f && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openPlate(f); } });
+/* Automatización: selector de variable, período, tabla y gráfico */
+const nf = (v, d = 2) => v.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const fDMY = (t) => { const d = new Date(t); return `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}/${d.getUTCFullYear()}`; };
+const fISO = (t) => new Date(t).toISOString().slice(0, 10);
+const AUTO = DATOS.auto || [], cacheSeries = {};
+let autoSel = 0, autoRango = "1A", autoPts = [];
+async function cargarSerie(x) {
+  if (cacheSeries[x.archivo]) return cacheSeries[x.archivo];
+  const txt = await (await fetch(encodeURI(x.archivo))).text();
+  const pts = txt.trim().split(/\r?\n/).slice(1).map((l) => { const [f, v] = l.split(/[,;]/); return [Date.parse(f + "T00:00:00Z"), parseFloat(v)]; })
+    .filter((p) => !isNaN(p[0]) && !isNaN(p[1])).sort((a, b) => a[0] - b[0]);
+  return (cacheSeries[x.archivo] = pts);
+}
+function rangoAuto(r, t0, t1) {
+  const ini = new Date(t1);
+  if (r === "1M") ini.setUTCMonth(ini.getUTCMonth() - 1); else if (r === "6M") ini.setUTCMonth(ini.getUTCMonth() - 6);
+  else if (r === "1A") ini.setUTCFullYear(ini.getUTCFullYear() - 1); else if (r === "5A") ini.setUTCFullYear(ini.getUTCFullYear() - 5); else return [t0, t1];
+  return [Math.max(t0, ini.getTime()), t1];
+}
+function grafico(box, s, x) {
+  const pct = x.unidad === "%";
+  if (s.length < 2) { box.innerHTML = '<div class="msg">No hay datos en ese período.</div>'; return; }
+  const vs = s.map((p) => p[1]), mn = Math.min(...vs), mx = Math.max(...vs);
+  const W = 860, H = 380, L = 62, R = 18, T = 16, B = 34, paso = Math.max(1, Math.floor(s.length / 700));
+  const m = s.filter((_, i) => i % paso === 0 || i === s.length - 1);
+  const xa = s[0][0], xb = s[s.length - 1][0], pad = (mx - mn) * .08 || Math.abs(mx) * .02 || 1, ya = mn - pad, yb = mx + pad;
+  const X = (t) => L + (t - xa) / (xb - xa) * (W - L - R), Y = (v) => T + (yb - v) / (yb - ya) * (H - T - B);
+  const linea = m.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+  const mill = /millones/i.test(x.unidad), yd = pct ? 1 : (mill || yb > 100 ? 0 : 2), dec = pct ? 2 : mill ? 0 : (mx > 100 ? 2 : 4);
+  const yt = [0, 1, 2, 3, 4].map((i) => ya + (yb - ya) * i / 4), xt = [0, 1, 2, 3, 4].map((i) => xa + (xb - xa) * i / 4);
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(x.nombre)}: evolución en el período elegido">
+    <defs><linearGradient id="gauto" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f5160" stop-opacity=".16"/><stop offset="1" stop-color="#1f5160" stop-opacity="0"/></linearGradient></defs>
+    ${yt.map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="gl"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end">${nf(v, yd)}${pct ? "%" : ""}</text>`).join("")}
+    ${xt.map((t, i) => `<text x="${X(t)}" y="${H - 10}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${fDMY(t).slice(3)}</text>`).join("")}
+    <path d="${linea}L${X(xb).toFixed(1)},${H - B}L${X(xa).toFixed(1)},${H - B}Z" fill="url(#gauto)"/><path d="${linea}" class="ln"/>
+    <line class="cx" y1="${T}" y2="${H - B}" x1="-10" x2="-10"/><circle class="cp" r="4" cx="-10" cy="-10"/></svg><div class="tip" hidden></div>`;
+  const svg = box.querySelector("svg"), cx = svg.querySelector(".cx"), cp = svg.querySelector(".cp"), tip = box.querySelector(".tip");
+  svg.addEventListener("mousemove", (e) => {
+    const r = svg.getBoundingClientRect(), t = xa + ((e.clientX - r.left) / r.width * W - L) / (W - L - R) * (xb - xa);
+    let i = s.findIndex((p) => p[0] >= t); if (i < 0) i = s.length - 1; const p = s[i];
+    cx.setAttribute("x1", X(p[0])); cx.setAttribute("x2", X(p[0])); cp.setAttribute("cx", X(p[0])); cp.setAttribute("cy", Y(p[1]));
+    tip.hidden = false; tip.innerHTML = `<b>${nf(p[1], dec)}${pct ? "%" : ""}</b> ${fDMY(p[0])}`;
+    tip.style.left = (X(p[0]) / W * 100) + "%"; tip.style.top = (Y(p[1]) / H * 100) + "%";
+  });
+  svg.addEventListener("mouseleave", () => { tip.hidden = true; cx.setAttribute("x1", -10); cx.setAttribute("x2", -10); cp.setAttribute("cx", -10); });
+}
+function seleccionAuto() {
+  const a = Date.parse($("#a-d1").value + "T00:00:00Z"), b = Date.parse($("#a-d2").value + "T00:00:00Z");
+  return autoPts.filter((p) => p[0] >= a && p[0] <= b);
+}
+function dibujarAuto() {
+  const x = AUTO[autoSel], pct = x.unidad === "%", s = seleccionAuto(), dec = pct ? 2 : /millones/i.test(x.unidad) ? 0 : (autoPts.at(-1)[1] > 100 ? 2 : 4);
+  $("#a-rangos").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.r === autoRango));
+  $("#a-th").textContent = pct ? "TNA (%)" : (x.unidad ? x.unidad[0].toUpperCase() + x.unidad.slice(1) : "Valor");
+  $("#a-tbody").innerHTML = s.slice().reverse().map((p) => `<tr><td>${fDMY(p[0])}</td><td>${nf(p[1], dec)}${pct ? "%" : ""}</td></tr>`).join("")
+    || '<tr><td colspan="2" class="vacia">Sin datos en el período.</td></tr>';
+  grafico($("#a-graf"), s, x);
+}
+async function elegirAuto(i) {
+  autoSel = i; const x = AUTO[i];
+  $("#a-graf").innerHTML = '<div class="msg">Cargando…</div>';
+  try { autoPts = await cargarSerie(x); } catch (e) { $("#a-graf").innerHTML = '<div class="msg">No se pudo leer la serie.</div>'; return; }
+  if (!autoPts.length) { $("#a-graf").innerHTML = '<div class="msg">La serie no tiene datos.</div>'; return; }
+  const t0 = autoPts[0][0], t1 = autoPts.at(-1)[0];
+  ["#a-d1", "#a-d2"].forEach((q) => { $(q).min = fISO(t0); $(q).max = fISO(t1); });
+  const [a, b] = rangoAuto(autoRango, t0, t1); $("#a-d1").value = fISO(a); $("#a-d2").value = fISO(b);
+  $("#a-info").innerHTML = `${x.desc ? esc(x.desc) + " " : ""}${x.fuente ? `Fuente: ${esc(x.fuente)}. ` : ""}<span>Último dato: ${fDMY(t1)} · se actualiza todos los días.</span>`;
+  dibujarAuto();
+}
+if (AUTO.length) {
+  const grupos = [...new Set(AUTO.map((x) => x.grupo || ""))];
+  $("#a-var").innerHTML = grupos.map((g) => { const ops = AUTO.map((x, i) => [x, i]).filter(([x]) => (x.grupo || "") === g).map(([x, i]) => `<option value="${i}">${esc(x.nombre)}</option>`).join("");
+    return g ? `<optgroup label="${esc(g)}">${ops}</optgroup>` : ops; }).join("");
+  $("#a-rangos").innerHTML = ["1M", "6M", "1A", "5A", "Todo"].map((r) => `<button type="button" data-r="${r}">${r}</button>`).join("");
+  $("#a-var").addEventListener("change", (e) => elegirAuto(+e.target.value));
+  $("#a-rangos").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || !autoPts.length) return;
+    autoRango = b.dataset.r; const [a, z] = rangoAuto(autoRango, autoPts[0][0], autoPts.at(-1)[0]); $("#a-d1").value = fISO(a); $("#a-d2").value = fISO(z); dibujarAuto(); });
+  ["#a-d1", "#a-d2"].forEach((q) => $(q).addEventListener("change", () => { autoRango = ""; dibujarAuto(); }));
+  $("#a-bajar").addEventListener("click", () => {
+    const x = AUTO[autoSel], base = x.archivo.split("/").pop().replace(/\.csv$/i, "");
+    const csv = "fecha," + base + "\n" + seleccionAuto().map((p) => `${fISO(p[0])},${p[1]}`).join("\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+    a.download = `${base}_${$("#a-d1").value}_a_${$("#a-d2").value}.csv`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  elegirAuto(0);
+} else {
+  $(".auto-bar").hidden = true; $(".auto-grid").innerHTML = '<div class="empty">Todavía no hay series cargadas.</div>';
+}
+
+filters($("#f-pbi"), PRO, renderProjects); renderProjects("Todos");
+
+/* Coyuntura */
+let selEje = "Todos", selTema = "Todos";
+function renderCoyFiltros() {
+  const box = $("#f-coy"), E = DATOS.ejes || [];
+  if (!COY.length) { box.hidden = true; return; }
+  const b = (t, on, k) => `<button aria-pressed="${on}" data-${k}="${esc(t)}">${esc(t)}</button>`;
+  const ej = E.find((x) => x.eje === selEje);
+  box.innerHTML = `<div class="ejes">${["Todos", ...E.map((x) => x.eje)].map((t) => b(t, t === selEje, "e")).join("")}</div>` +
+    (ej && ej.temas.length > 1 ? `<div class="temas"><button aria-pressed="${selTema === "Todos"}" data-t="Todos">Todo ${esc(ej.eje.toLowerCase())}</button>${ej.temas.map((t) => b(t, t === selTema, "t")).join("")}</div>` : "");
+}
+$("#f-coy").addEventListener("click", (e) => { const x = e.target.closest("button"); if (!x) return;
+  if (x.dataset.e) { selEje = x.dataset.e; selTema = "Todos"; } else selTema = x.dataset.t;
+  renderCoyFiltros(); renderCharts(); });
+function renderCharts() {
+  const list = COY.filter((c) => (selEje === "Todos" || c.eje === selEje) && (selTema === "Todos" || c.tema === selTema));
+  if (!COY.length) { $("#charts").outerHTML = `<div class="vacio-coy" id="charts">
+    <svg viewBox="0 0 220 140" aria-hidden="true"><rect x="1" y="1" width="218" height="138" rx="10" fill="#f6f5f1" stroke="#e3e1db"/>
+      <g stroke="#e3e1db"><path d="M20 108h180M20 82h180M20 56h180M20 30h180"/></g>
+      <g fill="#dfe8ea"><rect x="30" y="74" width="14" height="34" rx="2"/><rect x="54" y="62" width="14" height="46" rx="2"/><rect x="78" y="80" width="14" height="28" rx="2"/><rect x="102" y="52" width="14" height="56" rx="2"/><rect x="126" y="66" width="14" height="42" rx="2"/><rect x="150" y="44" width="14" height="64" rx="2"/><rect x="174" y="58" width="14" height="50" rx="2"/></g>
+      <path d="M37 64 61 50 85 68 109 40 133 54 157 32 181 46" fill="none" stroke="#1f5160" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#fff" stroke="#1f5160" stroke-width="2"><circle cx="109" cy="40" r="3.5"/><circle cx="157" cy="32" r="3.5"/></g></svg>
+    <div><h3>Las primeras infografías están en preparación</h3><p>Gráficos de coyuntura económica y social con datos oficiales, actualizados a medida que se publican.</p>
+    <p class="ejes-t">Sociales</p><ul><li>Mercado de trabajo</li><li>Empleo registrado</li><li>Salarios</li><li>Distribución del ingreso</li><li>Pobreza</li><li>Canastas</li></ul>
+    <p class="ejes-t">Economía</p><ul><li>Comercio</li><li>Comercio exterior</li><li>Construcción</li><li>Cuentas internacionales</li><li>Cuentas nacionales</li><li>Industria manufacturera</li><li>Minería</li><li>Precios</li><li>Patentamientos</li></ul></div></div>`; return; }
+  $("#charts").innerHTML = list.map((c) => `<figure class="chart" data-i="${COY.indexOf(c)}" tabindex="0" role="button">
+    <p class="ruta">${esc(c.eje)} <span>›</span> ${esc(c.tema)}</p><h3>${esc(c.titulo)}</h3>${c.fecha ? `<p class="meta">${esc(fechaLarga(c.fecha))}</p>` : ""}
+    <div class="ph"><img src="${esc(encodeURI(c.imagen))}" alt="${esc(c.titulo)}" loading="lazy"></div><figcaption>${c.resumen ? esc(c.resumen) + " " : ""}${c.fuente ? "Fuente: " + esc(c.fuente) + "." : ""}</figcaption></figure>`).join("");
+}
+$("#charts").addEventListener("click", (e) => { const c = e.target.closest(".chart"); if (c) lb(COY.map((x) => ({ imagen: x.imagen, titulo: x.titulo, resumen: x.resumen })), +c.dataset.i); });
+renderCoyFiltros(); renderCharts();
+
+/* Informe: lector de PDF o informe HTML */
+let pdf = null, zoom = 1, cur = null, obs = null, tok = 0;
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "assets/lib/pdf.worker.min.js";
+function renderArchive(tema) {
+  $("#arch").innerHTML = INF.filter((r) => tema === "Todos" || r.tema === tema).map((r) => `<button class="arch" data-f="${esc(r.archivo)}" aria-current="${cur === r}">
+    <span class="d">${esc(fecha(r.fecha))}</span><div class="k">${esc(r.tema)}</div></button>`).join("") || '<p class="msg">Sin informes.</p>';
+}
+$("#arch").addEventListener("click", (e) => { const b = e.target.closest(".arch"); if (b) open(INF.find((r) => r.archivo === b.dataset.f)); });
+async function open(r) {
+  const box = $("#pages");
+  if (!r) { box.innerHTML = '<div class="msg">Todavía no hay informes publicados.</div>'; return; }
+  cur = r; document.querySelectorAll(".arch").forEach((b) => b.setAttribute("aria-current", b.dataset.f === r.archivo));
+  $("#d-title").textContent = r.titulo; $("#d-meta").textContent = `${r.tema} · cierre del ${fechaLarga(r.fecha)}`;
+  $("#d-sum").textContent = r.resumen || ""; $("#d-dl").href = r.archivo;
+  const web = /\.html?$/i.test(r.archivo);
+  box.classList.toggle("web", web); $(".toolbar").classList.toggle("web", web);
+  $("#d-dl").textContent = web ? "Abrir en otra pestaña" : "Descargar PDF";
+  if (web) { $("#d-dl").removeAttribute("download"); $("#d-dl").target = "_blank"; } else { $("#d-dl").setAttribute("download", ""); $("#d-dl").removeAttribute("target"); }
+  if (web) { pdf = null; obs?.disconnect(); $("#d-page").textContent = "";
+    box.innerHTML = `<iframe src="${esc(r.archivo)}" title="${esc(r.titulo)}, ${esc(fecha(r.fecha))}"></iframe>`; return; }
+  box.innerHTML = '<div class="msg">Cargando…</div>';
+  try { if (!window.pdfjsLib) throw 0; pdf = await pdfjsLib.getDocument(r.archivo).promise; zoom = 1; await layout(); }
+  catch (e) { box.innerHTML = `<div class="msg">No se pudo mostrar el PDF${location.protocol === "file:" ? " al abrir el sitio como archivo local (en GitHub Pages funciona)" : ""}. <a class="u" href="${esc(r.archivo)}" target="_blank" rel="noopener">Abrir el PDF</a></div>`; }
+}
+async function layout() {
+  const box = $("#pages"); if (!pdf || !box.clientWidth) return; const t = ++tok;
+  const v1 = (await pdf.getPage(1)).getViewport({ scale: 1 });
+  const avail = box.clientWidth - (innerWidth < 560 ? 20 : 48), w = Math.round(Math.min(avail, 900) * zoom);
+  box.innerHTML = ""; obs?.disconnect();
+  obs = new IntersectionObserver((en) => en.forEach((x) => x.isIntersecting && draw(x.target, t)), { root: box, rootMargin: "700px 0px" });
+  for (let i = 1; i <= pdf.numPages; i++) { const d = document.createElement("div"); d.className = "pg"; d.dataset.n = i;
+    d.style.width = w + "px"; d.style.height = Math.round((w * v1.height) / v1.width) + "px"; box.appendChild(d); obs.observe(d); }
+  box.style.alignItems = w > avail ? "flex-start" : "center"; $("#z-val").textContent = Math.round(zoom * 100) + "%"; pageNo();
+}
+async function draw(el, t) {
+  if (el.dataset.t === String(t)) return; el.dataset.t = String(t);
+  const page = await pdf.getPage(+el.dataset.n), v = page.getViewport({ scale: 1 }), dpr = Math.min(devicePixelRatio || 1, 2.5);
+  const vp = page.getViewport({ scale: (el.clientWidth / v.width) * dpr }), c = document.createElement("canvas");
+  c.width = Math.floor(vp.width); c.height = Math.floor(vp.height); c.setAttribute("aria-label", `Página ${el.dataset.n}`);
+  await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+  if (t === tok) { el.querySelector("canvas")?.remove(); el.prepend(c); }
+}
+function pageNo() { const box = $("#pages"); if (!pdf) return; const mid = box.scrollTop + box.clientHeight / 3; let n = 1;
+  box.querySelectorAll(".pg").forEach((p) => { if (p.offsetTop - box.offsetTop <= mid) n = +p.dataset.n; });
+  $("#d-page").textContent = `Página ${n} de ${pdf.numPages}`; }
+$("#pages").addEventListener("scroll", () => requestAnimationFrame(pageNo), { passive: true });
+$("#z-in").onclick = () => { if (pdf) { zoom = Math.min(2.5, +(zoom + .25).toFixed(2)); layout(); } };
+$("#z-out").onclick = () => { if (pdf) { zoom = Math.max(.5, +(zoom - .25).toFixed(2)); layout(); } };
+$("#z-fit").onclick = () => { if (pdf) { zoom = 1; layout(); } };
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => location.hash === "#informe" && layout(), 250); });
+filters($("#f-inf"), INF, renderArchive); renderArchive("Todos");
+
+/* Cabecera: línea al bajar */
+
+
+/* Aparición suave y botón para volver arriba */
+const io = "IntersectionObserver" in window ? new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("vis"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
+function revelar(raiz) {
+  if (!io || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  raiz.querySelectorAll(".cap, .resumen .panel, .win, .project, .chart, .vacio-coy, .cta").forEach((el, i) => {
+    if (el.classList.contains("vis")) return; el.classList.add("rv"); el.style.setProperty("--d", (i % 3) * 80 + "ms"); io.observe(el); });
+}
+addEventListener("scroll", () => $(".arriba").classList.toggle("on", scrollY > 700), { passive: true });
+$(".arriba").addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); });
+
+/* Pestañas */
+const VIEWS = ["inicio", "powerbi", "automatizacion", "informe", "infografias"]; let started = false;
+function show() {
+  const h = location.hash.slice(1);
+  if (h === "sobre-mi" || h === "trayectoria") history.replaceState(null, "", "#inicio");
+  if (h === "coyuntura") { history.replaceState(null, "", "#infografias"); }
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
+  document.querySelectorAll(".view").forEach((s) => s.classList.toggle("on", s.id === "v-" + v));
+  document.querySelectorAll("nav.tabs a").forEach((a) => a.dataset.v === v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  // En celular, al tocar una sección se baja directo a su contenido (el panel queda arriba)
+  const cel = innerWidth <= 900 && window.__yaMostro;
+  scrollTo({ top: cel ? document.querySelector(".contenido").offsetTop : 0, behavior: "instant" });
+  window.__yaMostro = true;
+  revelar(document.getElementById("v-" + v));
+  if (v === "informe") { if (!started) { started = true; open(INF[0]); } else layout(); }
+  document.title = (v === "inicio" ? "" : $(`nav.tabs a[data-v="${v}"]`).dataset.t + " · ") + "Claudio Jesús Robles Alvarez";
+}
+addEventListener("hashchange", show); show();
+</script>
+</body>
+</html>

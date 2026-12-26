@@ -1,0 +1,25 @@
+AUTOMATIZACIÓN  ->  pestaña "Automatización"
+
+Qué hay acá:
+  descarga_series.py   Script en Python que baja las series del BCRA:
+                       - series.xlsm: tipo de cambio A3500, reservas, compra de divisas, tasas (TAMAR, BADLAR,
+                         plazo fijo, call, pases, personales, adelantos), base monetaria, circulante, M2,
+                         depósitos y préstamos.
+                       - diar_cer.xls: CER.
+  datos/               Un CSV por variable (fecha,valor). Los lee el sitio.
+  series.txt           Nombre, unidad, fuente, descripción y grupo de cada variable del selector.
+
+Se actualiza SOLO: GitHub Actions corre el script todos los días a las 10:07 (hora de Argentina)
+y sube los CSV nuevos (pestaña "Actions" del repositorio, tarea "Actualizar series del BCRA").
+Ahí también podés tocar "Run workflow" para correrlo a mano.
+
+Una sola vez, para que GitHub pueda guardar los datos:
+  Settings > Actions > General > Workflow permissions > "Read and write permissions" > Save.
+
+Cada columna se busca por el texto de su encabezado, así que si el BCRA agrega columnas el
+script la sigue encontrando. Si alguna no aparece, lo avisa en el registro y deja el dato anterior.
+
+Para sumar una variable de series.xlsm:
+  1. En descarga_series.py agregá una línea en SERIES: ("NOMBRE", "HOJA", ["texto", "del", "encabezado"]).
+  2. Agregá su línea en series.txt.
+Correrlo con un series.xlsm ya bajado:  python automatizacion/descarga_series.py --archivo series.xlsm

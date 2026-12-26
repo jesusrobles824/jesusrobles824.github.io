@@ -1,0 +1,9 @@
+tema: Comercio
+
+# Una línea por imagen de esta carpeta:
+#   nombre del archivo : TÍTULO EN EL ENCABEZADO DE LA INFOGRAFÍA
+# Opcional, después del título: | fuente | descripción
+#
+# Ejemplos (borrá el # del principio y cambiá los datos):
+# grafico1.png : TÍTULO DE LA PRIMERA INFOGRAFÍA
+# 2026-12-18_grafico2.png : TÍTULO DE LA SEGUNDA INFOGRAFÍA | INDEC | Datos mensuales.

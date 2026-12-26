@@ -1,0 +1,31 @@
+# Variables de la pestaña "Automatización", en el orden del selector.
+# archivo | nombre en el selector | unidad | fuente | descripción | grupo
+# Unidad: % para tasas; si dice "millones" se muestra sin decimales.
+
+A3500.csv | Tipo de cambio mayorista (A3500) | $ por USD | BCRA | Tipo de cambio de referencia del BCRA (Comunicación A 3500), pesos por dólar. Datos diarios. | Tipo de cambio y reservas
+RESERVAS.csv | Reservas internacionales | millones de USD | BCRA | Stock de reservas internacionales del BCRA, excluidas las asignaciones de DEG 2009. Datos diarios. | Tipo de cambio y reservas
+COMPRA_DIVISAS.csv | Compra de divisas del BCRA | millones de USD | BCRA | Compras netas de divisas del BCRA en el mercado de cambios: variación diaria de reservas explicada por ese factor. | Tipo de cambio y reservas
+
+TAMAR.csv | TAMAR bancos privados | % | BCRA | Tasa mayorista argentina: plazos fijos de más de $1.000 millones, de 30 a 35 días, en bancos privados. TNA, datos diarios. | Tasas de interés
+BADLAR.csv | BADLAR bancos privados | % | BCRA | Plazos fijos de más de $1 millón, de 30 a 35 días, en bancos privados. TNA, datos diarios. | Tasas de interés
+TASA_PF_PERSONAS.csv | Plazo fijo de personas humanas | % | BCRA | Tasa promedio de plazos fijos en pesos de personas humanas. TNA, datos diarios. | Tasas de interés
+TASA_CALL.csv | Call en pesos | % | BCRA | Préstamos interfinancieros no garantizados de hasta 15 días, total del sistema. TNA, datos diarios. | Tasas de interés
+TASA_PASES.csv | Pases entre terceros a 1 día | % | BCRA | Tasa de pases a 1 día entre terceros. TNA, datos diarios. | Tasas de interés
+TASA_PERSONALES.csv | Préstamos personales | % | BCRA | Tasa de préstamos personales en pesos, total del sistema. TNA, datos diarios. | Tasas de interés
+TASA_ADELANTOS.csv | Adelantos en cuenta corriente | % | BCRA | Tasa de adelantos en cuenta corriente en pesos, total del sistema. TNA, datos diarios. | Tasas de interés
+
+BASE_MONETARIA.csv | Base monetaria | millones de $ | BCRA | Saldo de la base monetaria: circulación monetaria más cuentas corrientes de los bancos en el BCRA. Datos diarios. | Agregados monetarios y depósitos
+CIRCULANTE_PUBLICO.csv | Billetes y monedas en poder del público | millones de $ | BCRA | Saldo de billetes y monedas en poder del público. Datos diarios. | Agregados monetarios y depósitos
+M2_PRIVADO.csv | M2 transaccional privado | millones de $ | BCRA | Circulante en poder del público más cuentas corrientes y cajas de ahorro del sector privado en pesos. Datos diarios. | Agregados monetarios y depósitos
+DEPOSITOS_TOTALES.csv | Depósitos totales | millones de $ | BCRA | Depósitos totales del sistema, en pesos y en dólares expresados en pesos. Datos diarios. | Agregados monetarios y depósitos
+DEPOSITOS_PRIVADOS.csv | Depósitos del sector privado | millones de $ | BCRA | Depósitos totales del sector privado, en pesos y en dólares expresados en pesos. Datos diarios. | Agregados monetarios y depósitos
+PLAZO_FIJO_PRIVADO.csv | Plazos fijos del sector privado | millones de $ | BCRA | Plazos fijos en pesos del sector privado no ajustables por CER/UVA. Datos diarios. | Agregados monetarios y depósitos
+DEPOSITOS_USD.csv | Depósitos en dólares del sector privado | millones de USD | BCRA | Depósitos en dólares del sector privado, expresados en dólares. Datos diarios. | Agregados monetarios y depósitos
+
+PRESTAMOS_PESOS.csv | Préstamos al sector privado en pesos | millones de $ | BCRA | Stock total de préstamos en pesos al sector privado. Datos diarios. | Préstamos
+PRESTAMOS_USD.csv | Préstamos al sector privado en dólares | millones de USD | BCRA | Stock total de préstamos en dólares al sector privado. Datos diarios. | Préstamos
+PREST_PERSONALES.csv | Préstamos personales | millones de $ | BCRA | Stock de préstamos personales en pesos al sector privado. Datos diarios. | Préstamos
+PREST_TARJETAS.csv | Financiaciones con tarjeta de crédito | millones de $ | BCRA | Stock de financiaciones con tarjetas de crédito en pesos. Datos diarios. | Préstamos
+PREST_HIPOTECARIOS.csv | Préstamos hipotecarios | millones de $ | BCRA | Stock de préstamos hipotecarios en pesos al sector privado. Datos diarios. | Préstamos
+
+CER.csv | CER | índice | BCRA | Coeficiente de Estabilización de Referencia, base 2/2/2002 = 1. Datos diarios. | Índices de ajuste
