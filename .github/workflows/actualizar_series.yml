@@ -1,8 +1,11 @@
-# Corre automatizacion/descarga_series.py todos los días y guarda los CSV nuevos en el repositorio.
-# También se puede correr a mano desde la pestaña Actions -> "Actualizar series del BCRA" -> Run workflow.
+# Hace dos cosas:
+#  1) Cada vez que subís o cambiás un archivo, arma archivos.json (la lista de archivos que lee el sitio).
+#  2) Todos los días a las 20:00 (y cuando tocás "Run workflow") descarga las series del BCRA.
 name: Actualizar series del BCRA
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 23 * * *"      # 23:00 UTC = 20:00 en Argentina, todos los días
   workflow_dispatch:
@@ -10,25 +13,40 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: actualizar-sitio
+  cancel-in-progress: false
+
 jobs:
-  series:
+  actualizar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
+        if: github.event_name != 'push'
         with:
           python-version: "3.12"
       - name: Instalar librerías
+        if: github.event_name != 'push'
         run: pip install -q pandas requests openpyxl xlrd
       - name: Descargar series
+        if: github.event_name != 'push'
         run: python automatizacion/descarga_series.py
+
+      - name: Armar la lista de archivos del sitio
+        run: |
+          git add -A automatizacion/datos
+          git -c core.quotepath=off ls-files --cached | grep -v '^\.github/' | grep -vx 'archivos.json' \
+            | python3 -c "import sys, json; print(json.dumps(sorted(l.rstrip('\n') for l in sys.stdin if l.strip()), ensure_ascii=False, indent=0))" > archivos.json
+
       - name: Guardar en el repositorio
         run: |
-          git config user.name  "actualizar-series"
+          git config user.name  "actualizar-sitio"
           git config user.email "actions@users.noreply.github.com"
-          git add automatizacion/datos
-          git diff --cached --quiet && echo "Sin datos nuevos" && exit 0
-          git commit -m "Series del BCRA al $(TZ=America/Argentina/Buenos_Aires date +%F)"
+          git add archivos.json automatizacion/datos
+          git diff --cached --quiet && echo "Sin cambios" && exit 0
+          git commit -m "Actualiza datos y lista de archivos ($(TZ=America/Argentina/Buenos_Aires date '+%F %H:%M'))"
           git pull --rebase
           git push
