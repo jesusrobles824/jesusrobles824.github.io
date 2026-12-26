@@ -776,8 +776,15 @@ async function archivosDelRepo() {
   const seg = location.pathname.split("/").filter(Boolean)[0];
   const repo = seg && !seg.includes(".") ? seg : host;
   const clave = `arbol:${owner}/${repo}`;
-  // GitHub deja leer la lista de archivos unas 60 veces por hora desde cada conexión.
-  // Por eso la lista se guarda en el navegador 10 minutos, y si GitHub no responde
+  // 1) archivos.json: la lista de archivos que arma GitHub Actions en cada cambio. No tiene límite de uso.
+  try {
+    const r = await fetch("archivos.json", { cache: "no-cache" });
+    if (r.ok) { const lista = await r.json(); if (Array.isArray(lista) && lista.length) {
+      try { localStorage.setItem(clave, JSON.stringify({ t: Date.now(), paths: lista })); } catch (e) {}
+      return lista; } }
+  } catch (e) {}
+  // 2) Si no está, se pregunta a GitHub (unas 60 veces por hora por conexión).
+  // La lista se guarda en el navegador 10 minutos, y si GitHub no responde
   // se usa la última que funcionó: así el contenido nunca desaparece.
   let guardada = null;
   try { guardada = JSON.parse(localStorage.getItem(clave)); } catch (e) {}
