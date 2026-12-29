@@ -363,16 +363,16 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
 }
 
 /* Proyectos BI */
-.lista { display: grid; gap: 8px; margin-top: 18px; }
-.lista button { text-align: left; padding: 11px 16px; border-radius: var(--r); background: var(--bg); box-shadow: 0 0 0 1px var(--line); color: #fff; font-size: 18px; font-weight: 600; line-height: 1.25; transition: background .2s; }
-.lista button:hover { background: var(--soft); }
-.lista button[aria-pressed="true"] { background: var(--accent); box-shadow: none; color: #0d182c; }
-.ficha { margin-top: 20px; font-size: 16.5px; line-height: 1.5; }
-.ficha .meta { margin: 0 0 8px; font-size: 15px; line-height: 1.4; }
+.ficha .links { flex-direction: column; align-items: stretch; gap: 10px; margin: 0 0 20px; }
+.ficha .btn { justify-content: center; height: 50px; font-size: 18.5px; font-weight: 600; }
+.ficha .btn svg { width: 21px; height: 21px; opacity: 1; }
+.ficha .btn.pbi { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.ficha .btn.pbi:hover { background: var(--accent-soft); }
+.ficha .btn.pbi .ext { background: var(--accent); color: #0d182c; font-weight: 600; }
+.ficha .meta { margin: 8px 0 0; font-size: 15px; line-height: 1.4; }
+.ficha { margin-top: 14px; font-size: 16.5px; line-height: 1.5; }
 .ficha .chips { margin: 14px 0 0; }
 .ficha .chips li { font-size: 14.5px; }
-.ficha .links { gap: 8px; margin-top: 16px; }
-.ficha .btn { flex: 1 1 auto; justify-content: center; padding: 0 10px; font-size: 16px; white-space: nowrap; }
 .hoja { width: min(100%, calc((100vh - 71px - 40px - 172px) * 16 / 9)); min-width: min(100%, 640px); margin: 0 auto; }
 .hoja-g { display: block; width: 100%; border-radius: var(--r); overflow: hidden; cursor: zoom-in; }
 .hoja-g img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
@@ -593,8 +593,8 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
   <div class="lay">
     <aside class="lado">
       <h1>Proyectos BI</h1>
-      <p class="tit-s">Tableros en Power BI hechos de punta a punta, desde la carga de datos hasta el diseño.</p>
-      <div class="lista" id="f-pbi" role="group" aria-label="Elegir proyecto"></div>
+      <p class="tit-s">Tableros en Power BI hechos de punta a punta: carga y limpieza en Power Query, modelo de datos, medidas en DAX y diseño. Cada proyecto se puede ver en PDF o descargar.</p>
+      <div class="auto-bar"><label class="var"><span>Proyecto <span class="coy-n" id="p-n"></span></span><select id="f-pbi" aria-label="Elegir proyecto"></select></label></div>
       <div class="ficha" id="p-ficha"></div>
     </aside>
     <div class="lay-c" id="projects"></div>
@@ -872,16 +872,17 @@ let proSel = 0, hojaSel = 0;
 function renderProjects(k) {
   const p = PRO[k]; proSel = k; hojaSel = 0;
   if (!p) { $("#projects").innerHTML = '<div class="msg">Todavía no hay proyectos cargados.</div>'; return; }
-  $("#f-pbi").innerHTML = PRO.map((q, i) => `<button type="button" data-k="${i}" aria-pressed="${i === k}">${esc(q.titulo)}</button>`).join("");
+  $("#p-n").textContent = `· ${PRO.length} ${PRO.length === 1 ? "disponible" : "disponibles"}`;
+  $("#f-pbi").innerHTML = PRO.map((q, i) => `<option value="${i}"${i === k ? " selected" : ""}>${esc(q.titulo)}</option>`).join("");
   const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const meta = [p.datos && `Datos: ${p.datos}`, p.fecha && fechaLarga(p.fecha)].filter(Boolean).join(" · ");
   const chips = (p.herramientas || []).length ? `<ul class="chips">${p.herramientas.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>` : "";
   const descargas = (p.pbi || p.pdf || (p.otros || []).length) ? `<div class="links">
-    ${p.pdf ? `<a class="btn" href="${esc(encodeURI(p.pdf))}" target="_blank" rel="noopener">${ic('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/>')}Ver PDF</a>` : ""}
-    ${p.pbi ? `<a class="btn" href="${esc(encodeURI(p.pbi))}" download>${ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}Power BI <span class="ext">.${esc(p.pbi.split(".").pop().toLowerCase())}</span></a>` : ""}
+    ${p.pdf ? `<a class="btn pri" href="${esc(encodeURI(p.pdf))}" target="_blank" rel="noopener">${ic('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h4"/>')}Ver reporte en PDF</a>` : ""}
+    ${p.pbi ? `<a class="btn pbi" href="${esc(encodeURI(p.pbi))}" download>${ic('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>')}Descargar Power BI <span class="ext">.${esc(p.pbi.split(".").pop().toLowerCase())}</span></a>` : ""}
     ${(p.otros || []).map((o) => `<a class="btn" href="${esc(encodeURI(o.ruta))}" download>${ic('<path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 6l-2 12"/>')}${esc(o.nombre.replace(/\.[^.]+$/, ""))} <span class="ext">.${esc(o.ext)}</span></a>`).join("")}
   </div>` : "";
-  $("#p-ficha").innerHTML = `<p class="meta">${esc(meta)}</p><p>${esc(p.resumen)}</p>${chips}${descargas}`;
+  $("#p-ficha").innerHTML = `${descargas}<p class="res">${esc(p.resumen)}</p><p class="meta">${esc(meta)}</p>${chips}`;
   const h = p.hojas || [];
   $("#projects").innerHTML = h.length ? `<div class="hoja"><button type="button" class="hoja-g"><img alt=""></button><p class="hoja-t"></p>
     ${h.length > 1 ? `<div class="minis" role="group" aria-label="Hojas del tablero">${h.map((x, i) => `<button type="button" data-i="${i}" aria-label="${esc(x.titulo)}" title="${esc(x.titulo)}"><img src="${esc(encodeURI(x.imagen))}" alt=""></button>`).join("")}</div>` : ""}</div>`
@@ -894,7 +895,7 @@ function verHoja(i) {
   $(".hoja-t").innerHTML = `<b>${esc(h.titulo)}.</b> ${esc(h.resumen || "")}`;
   document.querySelectorAll(".minis button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.i === i));
 }
-$("#f-pbi").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { const k = +b.dataset.k; renderProjects(k); $(`#f-pbi [data-k="${k}"]`).focus(); } });
+$("#f-pbi").addEventListener("change", (e) => renderProjects(+e.target.value));
 $("#projects").addEventListener("click", (e) => { const m = e.target.closest(".minis button"); if (m) return verHoja(+m.dataset.i);
   if (e.target.closest(".hoja-g")) lb(PRO[proSel].hojas, hojaSel); });
 /* Automatización: selector de variable, período, tabla y gráfico */
