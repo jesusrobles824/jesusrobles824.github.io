@@ -402,7 +402,17 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
 .a-info { font-size: 15.5px; line-height: 1.45; color: var(--gray); }
 .lado .rangos { display: grid; grid-template-columns: repeat(5, 1fr); height: 40px; align-items: stretch; }
 .lado .rangos button { padding: 0; }
-#a-bajar { justify-content: center; font-size: 17px; margin-top: 4px; }
+#a-bajar { justify-content: center; height: 50px; font-size: 18.5px; font-weight: 600; margin-top: 6px; }
+#a-bajar svg { width: 21px; height: 21px; opacity: 1; }
+#a-bajar .ext { background: #0d182c; color: var(--accent); }
+
+/* Selectores principales (tema, infografía, proyecto y variable): destacados */
+.lado .auto-bar .var { gap: 7px; color: #fff; font-size: 18px; font-weight: 600; }
+.lado .auto-bar .var .coy-n { font-size: 15.5px; }
+.lado .auto-bar .var select { height: 50px; padding: 0 40px 0 14px; font-size: 18px; font-weight: 600; border-radius: var(--r); box-shadow: inset 0 0 0 2px var(--accent); transition: background-color .2s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2b062' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-size: 20px; background-position: right 12px center; }
+.lado .auto-bar .var select:hover { background-color: #182644; }
+.lado .auto-bar .var option, .lado .auto-bar .var optgroup { background: #0d182c; color: #fff; }
 
 /* Automatización: un solo panel con cifras, gráfico y tabla */
 .cifras { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); margin: 0; border-bottom: 1px solid var(--line); }
@@ -613,7 +623,7 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
         <div class="rangos" id="a-rangos" role="group" aria-label="Período"></div>
         <label class="fch">Desde<input type="date" id="a-d1"></label>
         <label class="fch">Hasta<input type="date" id="a-d2"></label>
-        <button class="btn" type="button" id="a-bajar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar período <span class="ext">.csv</span></button>
+        <button class="btn pri" type="button" id="a-bajar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar período <span class="ext">.csv</span></button>
       </div>
     </aside>
     <div class="lay-c">
@@ -800,7 +810,7 @@ async function leerCarpetas() {
       imgs.forEach((p) => { const n = nombre(p), [f, tt] = fechaDe(n), i = out[n] || [];
         infografias.push({ fecha: f, titulo: i[0] || tt, eje, tema, fuente: i[1] || "", resumen: i[2] || "", imagen: p }); });
     }));
-    const usados = temas.filter(Boolean);
+    const usados = temas.filter(Boolean).sort(orden);   // temas en orden alfabético, sin importar el número de la carpeta
     ejes.push({ eje, temas: usados });
   }
   // Automatización: automatizacion/series.txt + automatizacion/datos/*.csv
