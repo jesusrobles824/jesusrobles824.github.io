@@ -334,7 +334,7 @@ nav.tabs a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .cab { background: var(--card); border-bottom: 1px solid var(--line); padding: 56px 0; }
 .cuerpo { padding: 32px 0 88px; }
 .cuerpo > .filters:first-child, .cuerpo > .auto-bar:first-child, #f-coy, #v-informe .reader { margin-top: 0; }
-#v-informe .cuerpo, #v-infografias .cuerpo { width: min(1280px, 100% - 64px); }
+#v-informe .cuerpo { width: min(1280px, 100% - 64px); }
 .coy-ejes { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 26px; max-width: 680px; }
 .coy-ejes[hidden] { display: none; }
 
@@ -351,7 +351,7 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
   nav.tabs a { padding: 11px 0; font-size: 20px; }
 }
 @media (max-width: 760px) {
-  .wrap, #v-informe .cuerpo, #v-infografias .cuerpo { width: calc(100% - 40px); }
+  .wrap, #v-informe .cuerpo { width: calc(100% - 40px); }
   .dos { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .banda { padding: 48px 0; }
   .banda.hola .dos { gap: 36px; }
@@ -368,12 +368,29 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
 .coy-ejes button:not([aria-pressed="true"]) { background: var(--bg); }
 #v-informe .reader { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 560px) { #v-informe .doc { padding: 14px; } #v-informe .toolbar { flex-wrap: wrap; } }
-/* Infografías: encabezado compacto para que la imagen quede arriba */
-#v-infografias .cab { padding: 36px 0 32px; }
-#v-infografias .coy-ejes { margin-top: 18px; }
-#v-infografias .coy-ejes button { padding: 12px 18px; }
-#v-infografias .coy-ejes button b { font-size: 24px; }
-#v-infografias .cuerpo { padding-top: 20px; }
+/* Infografías: controles en una columna a la izquierda, imagen a todo el alto a la derecha */
+.coy-lay { display: grid; grid-template-columns: 340px minmax(0, 1fr); min-height: calc(100vh - 71px); }
+.coy-lado { background: var(--card); padding: 32px 28px 32px 32px; border-right: 1px solid var(--line); }
+.coy-lado h1 { font-size: 38px; font-weight: 400; letter-spacing: -.01em; line-height: 1.15; }
+.coy-lado .tit-s { font-size: 17px; }
+.coy-lado .coy-ejes { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 22px; }
+.coy-lado .coy-ejes button { padding: 11px 16px; }
+.coy-lado .coy-ejes button b { font-size: 21px; }
+.coy-lado #f-coy { margin-top: 22px; }
+.coy-lado .coy-bar { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0; background: none; box-shadow: none; }
+.coy-lado .coy-bar select { height: 42px; text-overflow: ellipsis; }
+.coy-lado .coy-acc { flex-direction: column; margin-top: 4px; }
+.coy-lado .coy-acc .btn { justify-content: center; }
+#v-infografias #charts { margin: 0; padding: 16px 24px 24px; }
+#v-infografias .coy-img img { max-height: max(600px, calc(100vh - 103px)); }
+@media (max-width: 1080px) {
+  .coy-lay { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .coy-lado { border-right: 0; border-bottom: 1px solid var(--line); padding: 32px 20px 24px; }
+  .coy-lado .coy-ejes { grid-template-columns: 1fr 1fr; max-width: none; }
+  .coy-lado .coy-acc { flex-direction: row; }
+  #v-infografias #charts { padding: 16px 20px 56px; }
+  #v-infografias .coy-img img { max-height: none; }
+}
 
 /* Automatización: un solo panel con cifras, gráfico y tabla */
 .serie { margin-top: 20px; }
@@ -629,14 +646,14 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
 
 <!-- Infografías -->
 <section class="view" id="v-infografias">
-  <header class="cab"><div class="wrap dos">
-    <div><h1>Infografías</h1><p class="tit-s">Coyuntura económica y social</p></div>
-    <div><p class="lead">Indicadores sociales y económicos de la Argentina en gráficos, actualizados con cada nueva publicación del INDEC, el BCRA y otros organismos oficiales. Elegí un eje, Sociedad o Economía, y después el tema que te interese.</p>
-    <div class="coy-ejes" id="coy-ejes" role="group" aria-label="Elegir eje"></div></div>
-  </div></header>
-  <div class="wrap cuerpo">
-  <div id="f-coy"></div>
-  <div class="charts" id="charts"></div>
+  <div class="coy-lay">
+    <aside class="coy-lado">
+      <h1>Infografías</h1>
+      <p class="tit-s">Indicadores sociales y económicos de la Argentina, actualizados con cada publicación del INDEC, el BCRA y otros organismos oficiales.</p>
+      <div class="coy-ejes" id="coy-ejes" role="group" aria-label="Elegir eje"></div>
+      <div id="f-coy"></div>
+    </aside>
+    <div class="charts" id="charts"></div>
   </div>
 </section>
 
