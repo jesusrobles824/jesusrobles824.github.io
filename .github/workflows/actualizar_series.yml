@@ -1,6 +1,8 @@
 # Hace dos cosas:
 #  1) Cada vez que subís o cambiás un archivo, arma archivos.json (la lista de archivos que lee el sitio).
-#  2) Todos los días a las 20:00 (y cuando tocás "Run workflow") descarga las series del BCRA.
+#  2) Todos los días a las 20:00 descarga las series diarias (monetarias y financieras).
+# El balance cambiario NO se descarga solo: es mensual. Cuando sale un dato nuevo, en Actions tocá
+# "Run workflow", elegí "balance cambiario" en la lista y confirmá.
 name: Actualizar series del BCRA
 
 on:
@@ -9,6 +11,15 @@ on:
   schedule:
     - cron: "0 23 * * *"      # 23:00 UTC = 20:00 en Argentina, todos los días
   workflow_dispatch:
+    inputs:
+      que:
+        description: "Qué actualizar"
+        type: choice
+        default: "balance cambiario"
+        options:
+          - "balance cambiario"
+          - "diarias"
+          - "todo"
 
 permissions:
   contents: write
@@ -33,7 +44,9 @@ jobs:
         run: pip install -q pandas requests openpyxl xlrd
       - name: Descargar series
         if: github.event_name != 'push'
-        run: python automatizacion/descarga_series.py
+        env:
+          QUE: ${{ inputs.que || 'diarias' }}
+        run: python automatizacion/descarga_series.py --que "$QUE"
 
       - name: Armar la lista de archivos del sitio
         run: |
