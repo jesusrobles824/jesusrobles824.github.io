@@ -407,6 +407,16 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
 #a-bajar svg { width: 21px; height: 21px; opacity: 1; }
 #a-bajar .ext { background: #0d182c; color: var(--accent); }
 
+/* Etiquetas de Automatización */
+.etiquetas { display: grid; gap: 8px; margin-top: 20px; }
+.etiquetas:empty { display: none; }
+.etiquetas button { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; padding: 11px 14px; border-radius: var(--r); background: var(--bg); box-shadow: 0 0 0 1px var(--line); transition: background .2s; }
+.etiquetas button b { font-size: 17.5px; font-weight: 600; line-height: 1.2; color: #fff; }
+.etiquetas button small { font-size: 15px; color: var(--gray); }
+.etiquetas button:hover { background: var(--soft); }
+.etiquetas button[aria-pressed="true"] { background: var(--accent); box-shadow: none; }
+.etiquetas button[aria-pressed="true"] :is(b, small) { color: #0d182c; }
+
 /* Selectores principales (tema, infografía, proyecto y variable): destacados */
 .lado .auto-bar .var { gap: 7px; color: #fff; font-size: 18px; font-weight: 600; }
 .lado .auto-bar .var .coy-n { font-size: 15.5px; }
@@ -580,7 +590,7 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
         <path d="M24 150 60 142 96 146 132 120 168 112 204 86 240 78 276 52 296 46" fill="none" stroke="#f2b062" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
         <circle cx="296" cy="46" r="5" fill="#0d182c" stroke="#f2b062" stroke-width="2.5"/></svg></div>
       <div class="win-t"><h3>Automatización</h3>
-      <p id="w-auto">Más de 20 series que se actualizan solas todos los días: tipo de cambio, reservas, riesgo país, tasas, agregados monetarios, préstamos y balance cambiario.</p><span class="mas">Ver series</span></div>
+      <p id="w-auto">Más de 20 series monetarias y financieras que se actualizan solas todos los días (tipo de cambio, reservas, riesgo país, tasas, préstamos) y el balance cambiario mensual.</p><span class="mas">Ver series</span></div>
     </a>
   </div></div>
   </div></section>
@@ -617,9 +627,10 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
   <div class="lay">
     <aside class="lado">
       <h1>Automatización</h1>
-      <p class="tit-s">Series económicas que se actualizan solas todos los días desde las fuentes oficiales, con un script en Python que corre en GitHub Actions.</p>
+      <p class="tit-s">Series económicas de fuentes oficiales, descargadas con un script en Python. Las monetarias y financieras se actualizan solas todos los días.</p>
+      <div class="etiquetas" id="a-etq" role="group" aria-label="Elegir etiqueta"></div>
       <div class="auto-bar">
-        <label class="var">Variable<select id="a-var" aria-label="Elegir variable"></select></label>
+        <label class="var"><span>Variable <span class="coy-n" id="a-n"></span></span><select id="a-var" aria-label="Elegir variable"></select></label>
         <p class="a-info" id="a-info"></p>
         <div class="rangos" id="a-rangos" role="group" aria-label="Período"></div>
         <label class="fch">Desde<input type="date" id="a-d1"></label>
@@ -815,11 +826,15 @@ async function leerCarpetas() {
     ejes.push({ eje, temas: usados });
   }
   // Automatización: automatizacion/series.txt + automatizacion/datos/*.csv
-  const autoTxt = utiles(await texto("automatizacion/series.txt")).filter((l) => l.includes("|"))
-    .map((l) => l.split("|").map((x) => x.trim()));
+  let etiqueta = "";                    // [Etiqueta] en series.txt: agrupa las variables que tiene debajo
+  const autoTxt = [];
+  utiles(await texto("automatizacion/series.txt")).forEach((l) => {
+    const e = l.match(/^\[(.+)\]$/);
+    if (e) etiqueta = e[1].trim(); else if (l.includes("|")) autoTxt.push(Object.assign(l.split("|").map((x) => x.trim()), { etiqueta }));
+  });
   const csvs = paths.filter((p) => /^automatizacion\/datos\/[^/]+\.csv$/i.test(p));
-  const auto = [...autoTxt.filter((q) => csvs.includes("automatizacion/datos/" + q[0])).map((q) => ({ archivo: "automatizacion/datos/" + q[0], nombre: q[1] || humano(q[0]), unidad: q[2] || "", fuente: q[3] || "", desc: q[4] || "", grupo: q[5] || "", tipo: q[6] || "" })),
-    ...csvs.filter((c) => !autoTxt.some((q) => "automatizacion/datos/" + q[0] === c)).map((c) => ({ archivo: c, nombre: humano(nombre(c)), unidad: "", fuente: "", desc: "", grupo: "Otras series" }))];
+  const auto = [...autoTxt.filter((q) => csvs.includes("automatizacion/datos/" + q[0])).map((q) => ({ archivo: "automatizacion/datos/" + q[0], nombre: q[1] || humano(q[0]), unidad: q[2] || "", fuente: q[3] || "", desc: q[4] || "", grupo: q[5] || "", tipo: q[6] || "", etiqueta: q.etiqueta })),
+    ...(autoTxt.length ? [] : csvs).map((c) => ({ archivo: c, nombre: humano(nombre(c)), unidad: "", fuente: "", desc: "", grupo: "", etiqueta: "" }))];
   return { perfil, proyectos, informes, infografias, ejes, auto };
 }
 let DATOS = { perfil: {}, proyectos: [], informes: [], infografias: [] };
@@ -1042,7 +1057,7 @@ function dibujarAuto() {
 async function elegirAuto(i) {
   autoSel = i; const x = AUTO[i];
   $("#a-graf").innerHTML = '<div class="msg">Cargando…</div>';
-  try { autoPts = await cargarSerie(x); } catch (e) { $("#a-graf").innerHTML = '<div class="msg">No se pudo leer la serie.</div>'; return; }
+  try { const pts = await cargarSerie(x); if (autoSel !== i) return; autoPts = pts; } catch (e) { $("#a-graf").innerHTML = '<div class="msg">No se pudo leer la serie.</div>'; return; }
   if (!autoPts.length) { $("#a-graf").innerHTML = '<div class="msg">La serie no tiene datos.</div>'; return; }
   const t0 = autoPts[0][0], t1 = autoPts.at(-1)[0];
   ["#a-d1", "#a-d2"].forEach((q) => { $(q).min = fISO(t0); $(q).max = fISO(t1); });
@@ -1053,9 +1068,16 @@ async function elegirAuto(i) {
   dibujarAuto();
 }
 if (AUTO.length) {
-  const grupos = [...new Set(AUTO.map((x) => x.grupo || ""))];
-  $("#a-var").innerHTML = grupos.map((g) => { const ops = AUTO.map((x, i) => [x, i]).filter(([x]) => (x.grupo || "") === g).map(([x, i]) => `<option value="${i}">${esc(x.nombre)}</option>`).join("");
-    return g ? `<optgroup label="${esc(g)}">${ops}</optgroup>` : ops; }).join("");
+  const etiquetas = [...new Set(AUTO.map((x) => x.etiqueta))];
+  const elegirEtiqueta = (e) => {
+    const mias = AUTO.map((x, i) => [x, i]).filter(([x]) => x.etiqueta === e), grupos = [...new Set(mias.map(([x]) => x.grupo || ""))];
+    $("#a-etq").innerHTML = etiquetas.length < 2 ? "" : etiquetas.map((t, k) => `<button type="button" data-k="${k}" aria-pressed="${t === e}"><b>${esc(t || "Otras series")}</b><small>${AUTO.filter((x) => x.etiqueta === t).length}</small></button>`).join("");
+    $("#a-n").textContent = `· ${mias.length} ${mias.length === 1 ? "disponible" : "disponibles"}`;
+    $("#a-var").innerHTML = grupos.map((g) => { const ops = mias.filter(([x]) => (x.grupo || "") === g).map(([x, i]) => `<option value="${i}">${esc(x.nombre)}</option>`).join("");
+      return g ? `<optgroup label="${esc(g)}">${ops}</optgroup>` : ops; }).join("");
+    elegirAuto(+$("#a-var").value);
+  };
+  $("#a-etq").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; const k = +b.dataset.k; elegirEtiqueta(etiquetas[k]); $(`#a-etq [data-k="${k}"]`).focus(); });
   $("#a-rangos").innerHTML = ["1M", "6M", "1A", "5A", "Todo"].map((r) => `<button type="button" data-r="${r}">${r}</button>`).join("");
   $("#a-var").addEventListener("change", (e) => elegirAuto(+e.target.value));
   $("#a-rangos").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || !autoPts.length) return;
@@ -1068,7 +1090,7 @@ if (AUTO.length) {
     a.download = `${base}_${$("#a-d1").value}_a_${$("#a-d2").value}.csv`; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   });
-  elegirAuto(0);
+  elegirEtiqueta(etiquetas[0]);
   let anchoG = 0; new ResizeObserver(() => { const g = $("#a-graf"), w = g.clientWidth && g.clientWidth + "x" + g.clientHeight; if (w && w !== anchoG && autoPts.length) { anchoG = w; grafico($("#a-graf"), seleccionAuto(), AUTO[autoSel]); } }).observe($("#a-graf"));
 } else {
   $(".auto-bar").hidden = true; $("#a-serie").outerHTML = '<div class="empty">Todavía no hay series cargadas.</div>';
