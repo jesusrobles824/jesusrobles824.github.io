@@ -7,7 +7,8 @@ Fuentes:
   - anexo estadístico del mercado de cambios y balance cambiario del BCRA (series mensuales)
   - Serie_Historica_Spread_del_EMBI.xlsx del Banco Central de la República Dominicana (riesgo país, JP Morgan)
 
-Lo corre GitHub Actions todos los días (.github/workflows/actualizar_series.yml).
+Lo corre GitHub Actions (.github/workflows/actualizar_series.yml): las series diarias, todos los días;
+el balance cambiario, solo a pedido (--que "balance cambiario").
 A mano:  python automatizacion/descarga_series.py
 Con un series.xlsm ya bajado:  python automatizacion/descarga_series.py --archivo series.xlsm
 Necesita:  pip install pandas requests openpyxl xlrd
@@ -126,7 +127,7 @@ def cer():
 # ---------------------------------------------------------------------------------------------
 EMBI = ["https://cdn.bancentral.gov.do/documents/entorno-internacional/documents/Serie_Historica_Spread_del_EMBI.xlsx",
         "https://bcrdgdcprod.blob.core.windows.net/documents/entorno-internacional/documents/Serie_Historica_Spread_del_EMBI.xlsx"]
-EMBI_COLUMNAS = {"argentina": "RIESGO_PAIS", "latino": "EMBI_LATINO"}
+EMBI_COLUMNAS = {"argentina": "RIESGO_PAIS"}
 
 
 def bajar_url(url):
@@ -162,19 +163,65 @@ def riesgo_pais():
 
 
 # ---------------------------------------------------------------------------------------------
-# Depósitos del Gobierno en el BCRA: hoja Serie_diaria, columnas AF (pesos) y AG (dólares)
+# Depósitos del Gobierno en el BCRA: hoja Serie_diaria (las columnas se buscan por su encabezado)
 # ---------------------------------------------------------------------------------------------
+DIAR_BAS = ["https://www.bcra.gob.ar/Pdfs/PublicacionesEstadisticas/diar_bas.xls", BCRA + "diar_bas.xls"]
+
+
+def _fecha(v):
+    """Fecha de una celda: de Excel, texto dd/mm/aaaa o aaaa-mm-dd, número aaaammdd o número de serie de Excel."""
+    if v is None or (isinstance(v, float) and np.isnan(v)):
+        return pd.NaT
+    if hasattr(v, "year"):
+        return pd.Timestamp(v)
+    t = str(v).strip().split(" ")[0]
+    if re.fullmatch(r"\d{1,2}[/-]\d{1,2}[/-]\d{4}", t):
+        return pd.to_datetime(t, dayfirst=True, errors="coerce")
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", t):
+        return pd.to_datetime(t, errors="coerce")
+    t = re.sub(r"\.0$", "", t)
+    if re.fullmatch(r"(19|20)\d{6}", t):
+        return pd.to_datetime(t, format="%Y%m%d", errors="coerce")
+    if re.fullmatch(r"[345]\d{4}", t):
+        return pd.Timestamp("1899-12-30") + pd.Timedelta(days=int(t))
+    return pd.NaT
+
+
 def depositos_gobierno():
-    df = pd.read_excel(bajar("diar_bas.xls"), sheet_name="Serie_diaria", header=None)
-    fechas = pd.to_datetime(df[0].where(df[0].map(lambda v: hasattr(v, "year") or isinstance(v, str))),
-                            dayfirst=True, errors="coerce")
+    error, mejor = None, None
+    for url in DIAR_BAS:                                               # el archivo está en dos direcciones: se usa la más nueva
+        try:
+            hojas = pd.read_excel(bajar_url(url), sheet_name=None, header=None)
+            hoja = next((h for h in hojas if normal(h).replace(" ", "_") == "serie_diaria"), None)
+            if hoja is None:
+                raise RuntimeError(f"no está la hoja Serie_diaria; hay: {', '.join(hojas)}")
+            df = hojas[hoja]
+            fechas = pd.to_datetime(df[0].map(_fecha), errors="coerce")
+            fechas = fechas.where(fechas.between("2002-01-01", pd.Timestamp.today() + pd.Timedelta(days=5)))
+            print(f"  diar_bas.xls: {df.shape[0]} filas x {df.shape[1]} columnas, última fecha {fechas.max()} ({url})")
+            if mejor is None or fechas.max() > mejor[1].max():
+                mejor = (df, fechas)
+        except Exception as e:
+            error = e
+            print(f"  diar_bas.xls: {e} ({url})")
+    if mejor is None:
+        raise RuntimeError(error)
+    df, fechas = mejor
     hechas = 0
-    # nombre, columna, divisor para llevarla a millones, rango razonable del último dato (en millones)
-    for nombre, col, div, lo, hi in [("DEPOSITOS_GOB_PESOS", 31, 1, 1e5, 5e8), ("DEPOSITOS_GOB_USD", 32, 1000, 1, 2e5)]:
-        serie = pd.DataFrame({"fecha": fechas, nombre: (pd.to_numeric(df[col], errors="coerce") / div).round(2)}).dropna()
-        serie = serie[serie[nombre].ne(0).cummax()]                    # sin los ceros anteriores al primer dato
-        if serie.empty or not lo <= serie[nombre].iloc[-1] <= hi:
-            print(f"AVISO {nombre}: la columna no tiene los valores esperados (¿cambió la planilla?). Queda el dato anterior.")
+    # Encabezado completo de cada columna, en un solo renglón ("Depósitos del Gobierno", "Tipo de cambio de valuación"...)
+    enc = [normal(" ".join(str(v) for v in df.iloc[:27, k] if isinstance(v, str))) for k in range(df.shape[1])]
+    gob = next((k for k, t in enumerate(enc) if "depositos del gobierno" in t), None)
+    tc = next((k for k, t in enumerate(enc) if "tipo de cambio de valuacion" in t), None)
+    if gob is None or tc is None or "moneda nacional" not in enc[gob + 1] or "moneda extranjera" not in enc[gob + 2]:
+        raise RuntimeError("no reconocí las columnas de depósitos del Gobierno o del tipo de cambio")
+    num = lambda k: pd.to_numeric(df[k], errors="coerce")
+    # Las dos columnas vienen en millones de pesos: la de moneda extranjera se pasa a dólares con el tipo de cambio
+    # de valuación del BCRA de cada día, de la misma planilla.
+    for nombre, valores in [("DEPOSITOS_GOB_PESOS", num(gob + 1)), ("DEPOSITOS_GOB_USD", num(gob + 2) / num(tc))]:
+        serie = pd.DataFrame({"fecha": fechas, nombre: valores.replace([np.inf, -np.inf], np.nan).round(2)}).dropna()
+        serie = serie[serie[nombre] > 0]                               # los últimos días sin publicar vienen en cero
+        if serie.empty:
+            print(f"AVISO {nombre}: la columna no tiene datos. Queda el dato anterior.")
             continue
         guardar(serie, nombre)
         hechas += 1
@@ -198,7 +245,13 @@ _CONTROL = {
     "BC_IED":              [124, 76, 139, 197, 208, 161, 145, -798, -45, 29, -596, 131, -322],
     "BC_PERSONAS_HUMANAS": [-5068, -1596, -2793, -3146, -2552, -2470, -3199, -2667, -2821, -4124, -3366, -3410, -3505],
 }
-CONTROL = {k: dict(zip(_M13, v)) for k, v in _CONTROL.items()}
+# Si el anexo no trae el total de préstamos, se arma sumando estos tres renglones (no se guardan por separado)
+_PARTES = {
+    "_LOCALES":  [-37, 112, 288, 831, 332, 681, 631, 113, -110, -101, -75, 274, 335],
+    "_EXTERIOR": [570, 902, 865, 1480, 851, 1344, 1421, 2127, 777, 892, 1457, 842, 1108],
+    "_TARJETAS": [-206, -174, -185, -206, -219, -225, -195, -212, -201, -218, -205, -187, -215],
+}
+CONTROL = {k: dict(zip(_M13, v)) for k, v in {**_CONTROL, **_PARTES}.items()}
 _M3 = [pd.Period(p, "M") for p in ("2026-07", "2026-09", "2026-10")]
 CONTROL["BC_EXPORTACIONES"] = dict(zip(_M3, [10074, 9534, 9448]))
 CONTROL["BC_IMPORTACIONES"] = dict(zip(_M3, [5997, 6217, 5744]))
@@ -298,15 +351,18 @@ def balance_cambiario(fuente=None):
                             v = [N[i, j] * esc for j, _ in tramo]
                             mejor[nombre] = (clave, hoja, pd.DataFrame(
                                 {"fecha": [p.to_timestamp() for _, p in tramo], nombre: np.round(v, 2)}).dropna())
-    for nombre in CONTROL:
+    if "BC_PRESTAMOS" not in mejor and all(k in mejor for k in _PARTES):
+        partes = pd.concat([mejor[k][2].set_index("fecha")[k] for k in _PARTES], axis=1).dropna()
+        mejor["BC_PRESTAMOS"] = (None, "suma de tres renglones", partes.sum(axis=1).round(2).rename("BC_PRESTAMOS").reset_index())
+    for nombre in [k for k in CONTROL if k not in _PARTES]:
         if nombre in mejor:
             print(f"  (hoja {mejor[nombre][1]})", end=" ")
             guardar(mejor[nombre][2], nombre)
         else:
             print(f"AVISO {nombre}: ninguna fila del anexo coincide con los valores publicados. No se actualiza.")
-    if not mejor:
+    if any(k not in mejor for k in CONTROL if k not in _PARTES):
         print("  Hojas del anexo:", ", ".join(f"{h} {d.shape}" for h, d in hojas.items()))
-    return len(mejor)
+    return len([k for k in mejor if k not in _PARTES])
 
 
 def guardar(df, nombre):
@@ -320,18 +376,24 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--archivo", help="series.xlsm ya descargado (si no, se baja del BCRA)")
     ap.add_argument("--sin-cer", action="store_true", help="no descargar el CER")
+    ap.add_argument("--que", choices=["diarias", "balance cambiario", "todo"], default="diarias",
+                    help="qué actualizar (por defecto, solo las series diarias)")
     a = ap.parse_args()
     DATOS.mkdir(exist_ok=True)
+    (DATOS / "EMBI_LATINO.csv").unlink(missing_ok=True)                # serie que ya no se publica
     total = 0
-    try:
-        total += desde_series_xlsm(a.archivo or bajar("series.xlsm"))
-    except Exception as e:
-        print(f"AVISO series.xlsm: no se pudo descargar ({e}).")
-    otras = [] if a.sin_cer else [("CER", cer)]
-    otras += [("riesgo país", riesgo_pais), ("depósitos del Gobierno", depositos_gobierno), ("balance cambiario", balance_cambiario)]
-    for nombre, funcion in otras:                                      # si una fuente falla, las demás siguen
+    tareas = []
+    if a.que != "balance cambiario":                                   # todos los días
+        tareas.append(("series.xlsm", lambda: desde_series_xlsm(a.archivo or bajar("series.xlsm"))))
+        if not a.sin_cer:
+            tareas.append(("CER", cer))
+        tareas += [("riesgo país", riesgo_pais), ("depósitos del Gobierno", depositos_gobierno)]
+    if a.que != "diarias":                                             # mensual: solo a pedido
+        tareas.append(("balance cambiario", balance_cambiario))
+    for nombre, funcion in tareas:                                     # si una fuente falla, las demás siguen
         try:
-            total += funcion() or 1
+            n = funcion()
+            total += 1 if n is None else n
         except Exception as e:
             print(f"AVISO {nombre}: no se pudo actualizar ({e}). Queda el dato anterior.")
     if total == 0:

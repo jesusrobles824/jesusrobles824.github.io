@@ -1,15 +1,23 @@
-# Variables de la pestaña "Automatización", en el orden del selector.
-# archivo | nombre en el selector | unidad | fuente | descripción | grupo | tipo (opcional)
-# Tipo: "flujo" se dibuja en barras y muestra el acumulado; "mensual" muestra mes y año en vez del día.
-# Una serie aparece en el sitio recién cuando existe su archivo en datos/.
-# Unidad: % para tasas; si dice "millones" se muestra sin decimales.
+# Variables de la pestaña "Automatización".
+#
+# ETIQUETAS: cada línea entre corchetes, como [Balance cambiario], es un botón del sitio.
+# Todas las variables que están debajo van adentro de esa etiqueta, hasta la próxima línea entre corchetes.
+# Para sumar una etiqueta: escribí al final [Nombre de la etiqueta] y abajo sus variables. No hay que tocar el código.
+#
+# VARIABLES: una por línea, en el orden en que aparecen
+# archivo | nombre en el selector | unidad | fuente | descripción | subgrupo | tipo (opcional)
+#   archivo: el CSV de la carpeta datos/. La variable aparece recién cuando ese archivo existe.
+#   unidad:  % para tasas; si dice "millones" se muestra sin decimales.
+#   subgrupo: título que agrupa variables dentro del selector.
+#   tipo:    "flujo" se dibuja en barras y muestra el acumulado; "mensual" muestra mes y año en vez del día.
+
+[Variables monetarias y financieras]
 
 A3500.csv | Tipo de cambio mayorista (A3500) | $ por USD | BCRA | Tipo de cambio de referencia del BCRA (Comunicación A 3500), pesos por dólar. Datos diarios. | Tipo de cambio y reservas
 RESERVAS.csv | Reservas internacionales | millones de USD | BCRA | Stock de reservas internacionales del BCRA, excluidas las asignaciones de DEG 2009. Datos diarios. | Tipo de cambio y reservas
 COMPRA_DIVISAS.csv | Compra de divisas del BCRA | millones de USD | BCRA | Compras netas de divisas del BCRA en el mercado de cambios: variación diaria de reservas explicada por ese factor. | Tipo de cambio y reservas | flujo
 
 RIESGO_PAIS.csv | Riesgo país Argentina (EMBI) | puntos básicos | JP Morgan y BCRD | Spread del EMBI de Argentina sobre los bonos del Tesoro de Estados Unidos. Datos diarios. | Riesgo país
-EMBI_LATINO.csv | Riesgo país Latinoamérica (EMBI) | puntos básicos | JP Morgan y BCRD | Spread del EMBI Latino, para comparar con el de Argentina. Datos diarios. | Riesgo país
 
 TAMAR.csv | TAMAR bancos privados | % | BCRA | Tasa mayorista argentina: plazos fijos de más de $1.000 millones, de 30 a 35 días, en bancos privados. TNA, datos diarios. | Tasas de interés
 BADLAR.csv | BADLAR bancos privados | % | BCRA | Plazos fijos de más de $1 millón, de 30 a 35 días, en bancos privados. TNA, datos diarios. | Tasas de interés
@@ -27,8 +35,8 @@ DEPOSITOS_PRIVADOS.csv | Depósitos del sector privado | millones de $ | BCRA | 
 PLAZO_FIJO_PRIVADO.csv | Plazos fijos del sector privado | millones de $ | BCRA | Plazos fijos en pesos del sector privado no ajustables por CER/UVA. Datos diarios. | Agregados monetarios y depósitos
 DEPOSITOS_USD.csv | Depósitos en dólares del sector privado | millones de USD | BCRA | Depósitos en dólares del sector privado, expresados en dólares. Datos diarios. | Agregados monetarios y depósitos
 
-DEPOSITOS_GOB_PESOS.csv | Depósitos del Gobierno en pesos | millones de $ | BCRA | Saldo de los depósitos del Gobierno en el BCRA, en pesos. Datos diarios. | Depósitos del Gobierno en el BCRA
-DEPOSITOS_GOB_USD.csv | Depósitos del Gobierno en dólares | millones de USD | BCRA | Saldo de los depósitos del Gobierno en el BCRA, en dólares. Datos diarios. | Depósitos del Gobierno en el BCRA
+DEPOSITOS_GOB_PESOS.csv | Depósitos del Gobierno en pesos | millones de $ | BCRA | Saldo de los depósitos del Gobierno en el BCRA en moneda nacional. Datos diarios. | Depósitos del Gobierno en el BCRA
+DEPOSITOS_GOB_USD.csv | Depósitos del Gobierno en dólares | millones de USD | BCRA | Saldo de los depósitos del Gobierno en el BCRA en moneda extranjera, convertido a dólares al tipo de cambio de valuación del BCRA de cada día. Datos diarios. | Depósitos del Gobierno en el BCRA
 
 PRESTAMOS_PESOS.csv | Préstamos al sector privado en pesos | millones de $ | BCRA | Stock total de préstamos en pesos al sector privado. Datos diarios. | Préstamos
 PRESTAMOS_USD.csv | Préstamos al sector privado en dólares | millones de USD | BCRA | Stock total de préstamos en dólares al sector privado. Datos diarios. | Préstamos
@@ -36,15 +44,18 @@ PREST_PERSONALES.csv | Préstamos personales | millones de $ | BCRA | Stock de p
 PREST_TARJETAS.csv | Financiaciones con tarjeta de crédito | millones de $ | BCRA | Stock de financiaciones con tarjetas de crédito en pesos. Datos diarios. | Préstamos
 PREST_HIPOTECARIOS.csv | Préstamos hipotecarios | millones de $ | BCRA | Stock de préstamos hipotecarios en pesos al sector privado. Datos diarios. | Préstamos
 
-BC_CUENTA_CORRIENTE.csv | Cuenta corriente cambiaria | millones de USD | BCRA | Saldo de bienes, servicios, ingreso primario e ingreso secundario en el mercado de cambios. Positivo: ingreso neto de divisas. Datos mensuales. | Balance cambiario | flujo mensual
-BC_BIENES.csv | Bienes: saldo | millones de USD | BCRA | Cobros de exportaciones menos pagos de importaciones de bienes por el mercado de cambios. Datos mensuales. | Balance cambiario | flujo mensual
-BC_EXPORTACIONES.csv | Bienes: cobros de exportaciones | millones de USD | BCRA | Cobros de exportaciones de bienes por el mercado de cambios. Datos mensuales. | Balance cambiario | flujo mensual
-BC_IMPORTACIONES.csv | Bienes: pagos de importaciones | millones de USD | BCRA | Pagos de importaciones de bienes por el mercado de cambios. Datos mensuales. | Balance cambiario | flujo mensual
-BC_SERVICIOS.csv | Servicios: saldo | millones de USD | BCRA | Ingresos menos egresos por servicios, incluye viajes y pagos con tarjeta. Negativo: egreso neto. Datos mensuales. | Balance cambiario | flujo mensual
-BC_INGRESO_PRIMARIO.csv | Ingreso primario: saldo | millones de USD | BCRA | Intereses, utilidades y dividendos. Negativo: egreso neto de divisas. Datos mensuales. | Balance cambiario | flujo mensual
-BC_BILLETES_DIVISAS.csv | Compra de billetes y divisas sin fines específicos | millones de USD | BCRA | Resultado neto del sector privado no financiero. Negativo: compra neta de moneda extranjera. Datos mensuales. | Balance cambiario | flujo mensual
-BC_PERSONAS_HUMANAS.csv | Personas humanas: resultado neto | millones de USD | BCRA | Resultado de las personas humanas en el mercado de cambios. Negativo: compra neta de moneda extranjera. Datos mensuales. | Balance cambiario | flujo mensual
-BC_PRESTAMOS.csv | Préstamos financieros y líneas de crédito | millones de USD | BCRA | Ingresos netos del sector privado no financiero por préstamos financieros, títulos de deuda y líneas de crédito. Datos mensuales. | Balance cambiario | flujo mensual
-BC_IED.csv | Inversión directa de no residentes | millones de USD | BCRA | Ingresos netos por inversión directa de no residentes en el sector privado no financiero. Datos mensuales. | Balance cambiario | flujo mensual
-
 CER.csv | CER | índice | BCRA | Coeficiente de Estabilización de Referencia, base 2/2/2002 = 1. Datos diarios. | Índices de ajuste
+
+
+[Balance cambiario]
+
+BC_CUENTA_CORRIENTE.csv | Cuenta corriente cambiaria | millones de USD | BCRA | Saldo de bienes, servicios, ingreso primario e ingreso secundario en el mercado de cambios. Positivo: ingreso neto de divisas. Datos mensuales. | Cuenta corriente cambiaria | flujo mensual
+BC_BIENES.csv | Bienes: saldo | millones de USD | BCRA | Cobros de exportaciones menos pagos de importaciones de bienes por el mercado de cambios. Datos mensuales. | Cuenta corriente cambiaria | flujo mensual
+BC_EXPORTACIONES.csv | Bienes: cobros de exportaciones | millones de USD | BCRA | Cobros de exportaciones de bienes por el mercado de cambios. Datos mensuales. | Cuenta corriente cambiaria | flujo mensual
+BC_IMPORTACIONES.csv | Bienes: pagos de importaciones | millones de USD | BCRA | Pagos de importaciones de bienes por el mercado de cambios. Datos mensuales. | Cuenta corriente cambiaria | flujo mensual
+BC_SERVICIOS.csv | Servicios: saldo | millones de USD | BCRA | Ingresos menos egresos por servicios, incluye viajes y pagos con tarjeta. Negativo: egreso neto. Datos mensuales. | Cuenta corriente cambiaria | flujo mensual
+BC_INGRESO_PRIMARIO.csv | Ingreso primario: saldo | millones de USD | BCRA | Intereses, utilidades y dividendos. Negativo: egreso neto de divisas. Datos mensuales. | Cuenta corriente cambiaria | flujo mensual
+BC_BILLETES_DIVISAS.csv | Compra de billetes y divisas sin fines específicos | millones de USD | BCRA | Resultado neto del sector privado no financiero. Negativo: compra neta de moneda extranjera. Datos mensuales. | Cuenta financiera y sectores | flujo mensual
+BC_PERSONAS_HUMANAS.csv | Personas humanas: resultado neto | millones de USD | BCRA | Resultado de las personas humanas en el mercado de cambios. Negativo: compra neta de moneda extranjera. Datos mensuales. | Cuenta financiera y sectores | flujo mensual
+BC_PRESTAMOS.csv | Préstamos financieros y líneas de crédito | millones de USD | BCRA | Ingresos netos del sector privado no financiero por préstamos financieros, títulos de deuda y líneas de crédito. Datos mensuales. | Cuenta financiera y sectores | flujo mensual
+BC_IED.csv | Inversión directa de no residentes | millones de USD | BCRA | Ingresos netos por inversión directa de no residentes en el sector privado no financiero. Datos mensuales. | Cuenta financiera y sectores | flujo mensual
