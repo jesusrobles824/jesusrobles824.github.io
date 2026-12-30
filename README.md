@@ -38,6 +38,4 @@ Para borrar algo, abrí el archivo en GitHub y usá el ícono de la papelera.
 1. Creá el repositorio **público** `jesusrobles824.github.io` y subí todo el contenido de esta carpeta (que `index.html` quede en la raíz).
 2. **Settings → Pages**: *Deploy from a branch*, rama **main**, carpeta **/ (root)**.
 3. El sitio queda en **https://jesusrobles824.github.io**.
-
-
 > El sitio funciona publicado en GitHub Pages. Si abrís `index.html` directo desde tu computadora, las pestañas se ven vacías porque la lista de archivos se lee desde GitHub.
