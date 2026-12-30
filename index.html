@@ -252,9 +252,10 @@ dialog.lb[open] { animation: entrar .3s var(--ease) both; }
 /* Barra superior */
 .barra { position: sticky; top: 0; z-index: 20; background: var(--bg); color: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, .06); }
 .barra .wrap { display: flex; align-items: center; gap: 28px; min-height: 70px; }
-.barra .name { color: #fff; font-size: 23px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.barra .name { color: #fff; font-size: 26px; font-weight: 700; letter-spacing: .06em; text-decoration: none; white-space: nowrap; }
 nav.tabs { display: flex; flex: 1; align-items: center; gap: 2px; }
 nav.tabs a { color: #fff; text-decoration: none; white-space: nowrap; font-size: 18px; padding: 8px 11px; transition: color .2s; }
+nav.tabs a small { font-size: .86em; font-weight: 400; color: var(--gray); }
 nav.tabs a:hover { color: var(--accent); }
 nav.tabs a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .menu { display: none; margin-left: auto; width: 44px; height: 44px; place-items: center; border-radius: 8px; color: #fff; }
@@ -274,10 +275,11 @@ nav.tabs a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 .perfil { text-align: center; }
 .avatar { width: 270px; height: 270px; margin: 0 auto 24px; background: var(--soft); overflow: hidden; display: grid; place-items: center; color: var(--gray); font-size: 56px; font-weight: 400; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
-.perfil h1 { font-size: 32px; font-weight: 400; letter-spacing: 0; line-height: 1.25; }
+.perfil h1 { font-size: 34px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
 .perfil .rol { margin-top: 10px; color: var(--gray); font-size: 19px; line-height: 1.4; text-wrap: balance; }
 .perfil .inst { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; font-size: 19px; }
-.estado { margin-top: 14px; font-size: 18px; color: #fff; }
+.lugar { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 16px; font-size: 19px; color: #fff; }
+.lugar svg { width: 21px; height: 21px; flex: none; color: var(--accent); }
 .redes { display: flex; justify-content: center; gap: 4px; margin-top: 16px; }
 .redes a { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 6px; color: var(--accent); text-decoration: none; font-weight: 700; font-size: 27px; transition: background .2s; }
 .redes a:hover { background: var(--accent-soft); }
@@ -315,6 +317,12 @@ nav.tabs a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 footer { background: var(--bg); border-top: 1px solid var(--line); color: var(--gray); font-size: 16.2px; }
 footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; padding: 24px 0 28px; }
 
+/* Menú en un solo renglón: en pantallas medianas se achica un poco para que entre completo */
+.barra .wrap { width: min(1320px, 100% - 64px); gap: 40px; }
+@media (min-width: 1161px) {
+  nav.tabs { justify-content: space-between; gap: 0; }
+  nav.tabs a { font-size: clamp(16.5px, 1.32vw, 18px); padding: 8px 6px; }
+}
 @media (max-width: 1160px) {
   .dos { grid-template-columns: 260px minmax(0, 1fr); gap: 48px; }
   .avatar { width: 240px; height: 240px; }
@@ -325,7 +333,7 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
   nav.tabs a { padding: 11px 0; font-size: 20px; }
 }
 @media (max-width: 760px) {
-  .wrap { width: calc(100% - 40px); }
+  .wrap, .barra .wrap { width: calc(100% - 40px); }
   .dos { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .banda { padding: 48px 0; }
   .banda.hola .dos { gap: 36px; }
@@ -406,6 +414,10 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
 #a-bajar { justify-content: center; height: 50px; font-size: 18.5px; font-weight: 600; margin-top: 6px; }
 #a-bajar svg { width: 21px; height: 21px; opacity: 1; }
 #a-bajar .ext { background: #0d182c; color: var(--accent); }
+
+#v-automatizacion .lado { padding-top: 22px; padding-bottom: 20px; }
+#v-automatizacion .auto-bar { gap: 11px 10px; margin-top: 16px; }
+#v-automatizacion .etiquetas { margin-top: 14px; }
 
 /* Etiquetas de Automatización */
 .etiquetas { display: grid; gap: 8px; margin-top: 20px; }
@@ -495,7 +507,7 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
 @media print {
   :root { color-scheme: light; --bg: #fff; --card: #fff; --ink: #000; --text: #222; --gray: #555; --line: #ccc; --soft: #f2f2f2; --accent: #8a4b00; }
   .barra, .arriba, .filters, .toolbar { display: none !important; }
-  .bio, .busco ul, .estado { color: #000; }
+  .bio, .busco ul, .lugar { color: #000; }
 }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
@@ -503,14 +515,14 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
 <body>
 
 <header class="barra"><div class="wrap">
-  <a href="#inicio" class="name">Claudio Jesús Robles Alvarez</a>
+  <a href="#inicio" class="name" aria-label="Claudio Jesús Robles Alvarez, inicio">CJRA</a>
   <button class="menu" type="button" aria-label="Menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <nav class="tabs" id="menu" aria-label="Secciones">
     <a href="#inicio" data-v="inicio" data-t="Inicio">Inicio</a>
-    <a href="#infografias" data-v="infografias" data-t="Infografías">Infografías</a>
+    <a href="#infografias" data-v="infografias" data-t="Infografías">Infografías <small>(Coyuntura económica)</small></a>
     <a href="#informe" data-v="informe" data-t="Informe financiero diario">Informe financiero</a>
     <a href="#powerbi" data-v="powerbi" data-t="Proyectos BI">Proyectos BI</a>
-    <a href="#automatizacion" data-v="automatizacion" data-t="Automatización">Automatización</a>
+    <a href="#automatizacion" data-v="automatizacion" data-t="Bases de datos">Bases de datos <small>(Automatización)</small></a>
     <a href="perfil/CV_Jesus_Robles_Alvarez.pdf" download aria-label="Descargar CV">CV</a>
     <a href="#contacto">Contacto</a>
   </nav>
@@ -524,9 +536,9 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
     <div class="perfil">
       <div class="avatar" id="photo"><span>CJR</span></div>
       <h1>Claudio Jesús<br>Robles Alvarez</h1>
-      <p class="rol">Economista orientado al análisis económico, financiero y de datos<br>Buenos Aires</p>
+      <p class="rol">Economista orientado al análisis económico, financiero y de datos</p>
       <ul class="inst"><li><a href="https://www.utdt.edu" target="_blank" rel="noopener">Universidad Torcuato Di Tella</a></li><li><a href="https://www.unt.edu.ar" target="_blank" rel="noopener">Universidad Nacional de Tucumán</a></li></ul>
-      <p class="estado">Abierto a nuevas oportunidades</p>
+      <p class="lugar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a7.500 7.500 0 0 0-7.500 7.500C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2zm0 10.200a2.700 2.700 0 1 1 0-5.400 2.700 2.700 0 0 1 0 5.400z"/></svg>CABA, Argentina</p>
       <div class="redes">
       <a href="perfil/CV_Jesus_Robles_Alvarez.pdf" download aria-label="Descargar CV" title="Descargar CV">CV</a>
       <a href="mailto:jesusrobles3500@gmail.com" aria-label="Correo" title="jesusrobles3500@gmail.com"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 4h19A1.5 1.5 0 0 1 23 5.500v.7l-11 7.300L1 6.200v-.7A1.500 1.500 0 0 1 2.500 4zM1 8.500l11 7.300 11-7.300v10a1.500 1.500 0 0 1-1.500 1.500h-19A1.500 1.500 0 0 1 1 18.500z"/></svg></a>
@@ -536,7 +548,7 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
     </div>
     <div>
       <p class="bio">Soy Licenciado en Economía por la <a href="https://www.unt.edu.ar" target="_blank" rel="noopener">Universidad Nacional de Tucumán</a> (UNT) y maestrando en Economía por la <a href="https://www.utdt.edu" target="_blank" rel="noopener">Universidad Torcuato Di Tella</a> (UTDT), con el cursado de la maestría finalizado. Actualmente trabajo de manera independiente en análisis de datos. Anteriormente, me desempeñé como analista económico, participando en la automatización de procesamiento de datos (descarga, limpieza y almacenamiento), el desarrollo de herramientas de valuación de instrumentos de renta fija y variable, y colaboración en la elaboración de informes y presentaciones. También cuento con cuatro años de experiencia en docencia universitaria en la Universidad Torcuato Di Tella, donde me desempeñé como auxiliar docente.</p>
-      <p class="bio">También tengo interés en la investigación económica, particularmente en las áreas de crecimiento y desarrollo económico y federalismo fiscal. En el marco de estas líneas de investigación, fui becario de investigación (SCAIT-UNT), y publiqué <a href="https://ideas.repec.org/p/aep/anales/4516.html" target="_blank" rel="noopener">un trabajo</a> sobre estas temáticas en los Anales de la <a href="https://aaep.org.ar" target="_blank" rel="noopener">Asociación Argentina de Economía Política</a> (AAEP), edición 2021.</p>
+      <p class="bio">También tengo interés en la investigación económica, particularmente en las áreas de crecimiento y desarrollo económico y federalismo fiscal. Siguiendo estas líneas de investigación, fui becario (SCAIT-UNT) y <a href="https://ideas.repec.org/p/aep/anales/4516.html" target="_blank" rel="noopener">publiqué en los Anales</a> de la <a href="https://aaep.org.ar" target="_blank" rel="noopener">Asociación Argentina de Economía Política</a> (AAEP), edición 2021.</p>
       <div class="busco"><h3>Busco oportunidades para desempeñarme en</h3><ul><li>Consultoría económica</li><li>Sector financiero</li><li>Análisis de datos</li><li>Docencia universitaria y terciaria</li></ul></div>
     </div>
   </div></section>
@@ -589,7 +601,7 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
         <path d="M24 150 60 142 96 146 132 120 168 112 204 86 240 78 276 52 296 46 296 160 24 160Z" fill="#f2b062" opacity=".1"/>
         <path d="M24 150 60 142 96 146 132 120 168 112 204 86 240 78 276 52 296 46" fill="none" stroke="#f2b062" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
         <circle cx="296" cy="46" r="5" fill="#0d182c" stroke="#f2b062" stroke-width="2.5"/></svg></div>
-      <div class="win-t"><h3>Automatización</h3>
+      <div class="win-t"><h3>Bases de datos</h3>
       <p id="w-auto">Más de 20 series monetarias y financieras que se actualizan solas todos los días (tipo de cambio, reservas, riesgo país, tasas, préstamos) y el balance cambiario mensual.</p><span class="mas">Ver series</span></div>
     </a>
   </div></div>
@@ -626,8 +638,8 @@ footer .legal { display: flex; justify-content: space-between; flex-wrap: wrap; 
 <section class="view" id="v-automatizacion">
   <div class="lay">
     <aside class="lado">
-      <h1>Automatización</h1>
-      <p class="tit-s">Series económicas de fuentes oficiales, descargadas con un script en Python. Las monetarias y financieras se actualizan solas todos los días.</p>
+      <h1>Bases de datos</h1>
+      <p class="tit-s">Series de fuentes oficiales, descargadas con Python. Las monetarias y financieras se actualizan todos los días.</p>
       <div class="etiquetas" id="a-etq" role="group" aria-label="Elegir etiqueta"></div>
       <div class="auto-bar">
         <label class="var"><span>Variable <span class="coy-n" id="a-n"></span></span><select id="a-var" aria-label="Elegir variable"></select></label>
